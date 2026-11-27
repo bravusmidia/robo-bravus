@@ -55,7 +55,23 @@ COMANDOS NO COMPUTADOR (diga "Bravus, ...")
   minimiza tudo / fecha a janela / tira um print / bloqueia o computador
   desliga ou reinicia o computador (ele pede confirmacao) / cancela o desligamento
 
-DEIXAR ELE RESPONDER TUDO (IA)
+CONHECIMENTO PROPRIO (v2.0) - funciona sem IA nenhuma
+- Repertorio com centenas de assuntos: conversa, Bravus Midia, trafego pago,
+  marketing, vendas, produtividade, motivacao, curiosidades
+- Internet sem IA: "Bravus, vai chover amanha?"  "quanto ta o dolar?"
+  "noticias de tecnologia"  "quem foi Santos Dumont?"  "me fala sobre ..."
+- ENSINAR: "Bravus, quando eu perguntar qual o Pix da Bravus, responde: e o e-mail tal"
+           "Bravus, aprende que a reuniao de equipe e toda segunda as 9"
+           "Bravus, esquece o Pix da Bravus"
+  Quando ele nao souber, ele pergunta: e so falar a resposta que ele guarda.
+- PDFs: botao direito > Conhecimento e memoria > Aprender PDFs de uma pasta
+  Depois e so perguntar sobre o conteudo deles.
+- Memoria na nuvem: botao direito > Conhecimento e memoria > Conectar memoria na nuvem
+  (cole o codigo que o Claude te passar). O que ele aprende fica no Supabase.
+- Cerebro proprio (opcional): IA de codigo aberto no SEU servidor gratis
+  (Hugging Face) ou no PC (Ollama). Veja a pasta cerebro/LEIA-ME.md
+
+IA DE EMPRESA (opcional: Gemini / Claude)
 1. Crie uma chave gratis do Gemini em https://aistudio.google.com/apikey
    (ou uma chave paga do Claude em https://console.anthropic.com)
 2. Botao direito no robo > Configurar IA > cole a chave > OK

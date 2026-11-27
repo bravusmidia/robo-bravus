@@ -1,0 +1,621 @@
+[
+{
+"p": [
+"como ser mais produtivo",
+"me ensina como ser mais produtivo",
+"qual a melhor forma de ser mais produtivo",
+"dica para ser mais produtivo",
+"dica de produtividade",
+"como render mais",
+"me ensina como render mais",
+"qual a melhor forma de render mais",
+"dica para render mais",
+"como focar",
+"me ensina como focar",
+"qual a melhor forma de focar",
+"dica para focar",
+"nao consigo focar",
+"estou procrastinando",
+"procrastinacao"
+],
+"r": [
+"Usa a técnica Pomodoro, {nome}: 25 minutos de foco total, 5 de pausa. Celular longe durante o foco.",
+"Escolhe as três tarefas mais importantes do dia e faz a primeira antes de abrir o WhatsApp.",
+"Procrastinação diminui quando a tarefa fica pequena. Em vez de fazer o site, começa com abrir o arquivo e escrever o título."
+],
+"a": "think"
+},
+{
+"p": [
+"o que e pomodoro",
+"me explica pomodoro",
+"significado de pomodoro",
+"o que significa pomodoro",
+"pomodoro o que e",
+"sabe o que e pomodoro",
+"tecnica pomodoro",
+"pomodoro"
+],
+"r": [
+"Pomodoro é trabalhar 25 minutos focado e descansar 5. A cada quatro rodadas, uma pausa maior de 15 a 30 minutos. Quer que eu te lembre? Fala: me lembra de pausar daqui a 25 minutos."
+],
+"a": "present"
+},
+{
+"p": [
+"como organizar meu dia",
+"me ensina como organizar meu dia",
+"qual a melhor forma de organizar meu dia",
+"dica para organizar meu dia",
+"como planejar o dia",
+"me ensina como planejar o dia",
+"qual a melhor forma de planejar o dia",
+"dica para planejar o dia",
+"organizar a rotina",
+"planejamento do dia"
+],
+"r": [
+"Toda noite, escreve as três prioridades de amanhã. De manhã, faz a mais difícil primeiro. Deixa e-mail e mensagens pra horários fixos.",
+"Separa blocos: manhã pra tarefas pesadas, tarde pra reuniões e atendimento, fim do dia pra planejar o próximo."
+],
+"a": "think"
+},
+{
+"p": [
+"como conciliar clt e empresa",
+"me ensina como conciliar clt e empresa",
+"qual a melhor forma de conciliar clt e empresa",
+"dica para conciliar clt e empresa",
+"trabalho e agencia",
+"como dar conta de tudo",
+"me ensina como dar conta de tudo",
+"qual a melhor forma de dar conta de tudo",
+"dica para dar conta de tudo",
+"pouco tempo",
+"nao tenho tempo"
+],
+"r": [
+"Com pouco tempo, foca no que gera dinheiro primeiro: atender bem os clientes atuais e prospectar. O resto pode ser automatizado ou delegado.",
+"Bloqueia horários fixos pra agência, mesmo que curtos, e protege esses horários como se fossem reunião com cliente."
+],
+"a": "think"
+},
+{
+"p": [
+"como delegar",
+"me ensina como delegar",
+"qual a melhor forma de delegar",
+"dica para delegar",
+"delegar tarefas",
+"como ensinar a equipe",
+"me ensina como ensinar a equipe",
+"qual a melhor forma de ensinar a equipe",
+"dica para ensinar a equipe"
+],
+"r": [
+"Pra delegar bem: grava um vídeo mostrando como você faz, escreve um passo a passo curto e define o que é entrega pronta. Depois acompanha nas primeiras vezes."
+],
+"a": "think"
+},
+{
+"p": [
+"quanta agua devo beber",
+"quantos litros de agua",
+"beber agua"
+],
+"r": [
+"Uma referência comum é uns 35 mililitros por quilo por dia, mas varia com calor e atividade. Eu te lembro a cada 30 minutos, {nome}!"
+],
+"a": "water"
+},
+{
+"p": [
+"bebi agua",
+"tomei agua",
+"ja bebi agua"
+],
+"r": [
+"Boa, {nome}! Hidratado e produtivo."
+],
+"a": "happy"
+},
+{
+"p": [
+"dor nas costas",
+"to com dor nas costas",
+"postura",
+"como melhorar a postura",
+"me ensina como melhorar a postura",
+"qual a melhor forma de melhorar a postura",
+"dica para melhorar a postura"
+],
+"r": [
+"Ajusta a tela na altura dos olhos, pés apoiados no chão e levanta a cada hora pra alongar. Se a dor continuar, procura um profissional de saúde, {nome}."
+],
+"a": "stretch"
+},
+{
+"p": [
+"vista cansada",
+"olho cansado",
+"olhos ardendo",
+"muito tempo na tela"
+],
+"r": [
+"Regra 20-20-20: a cada 20 minutos, olha por 20 segundos pra algo a uns 6 metros de distância. E pisca bastante, {nome}."
+],
+"a": "look"
+},
+{
+"p": [
+"como dormir melhor",
+"me ensina como dormir melhor",
+"qual a melhor forma de dormir melhor",
+"dica para dormir melhor",
+"nao consigo dormir",
+"insonia",
+"dormir bem"
+],
+"r": [
+"Desliga as telas uns 30 minutos antes, mantém horário fixo pra dormir e evita café à noite. Se a insônia for frequente, vale conversar com um médico."
+],
+"a": "think"
+},
+{
+"p": [
+"me alonga",
+"alongamento",
+"vamos alongar",
+"hora de alongar"
+],
+"r": [
+"Bora! Levanta, estica os braços pra cima, gira os ombros pra trás cinco vezes e inclina o pescoço devagar pra cada lado."
+],
+"a": "stretch"
+},
+{
+"p": [
+"me motiva",
+"motivacao",
+"frase motivacional",
+"me anima",
+"preciso de motivacao",
+"me da forca"
+],
+"r": [
+"{nome}, disciplina leva aonde a motivação não alcança.",
+"Cada cliente que você atende hoje é um tijolo do seu império, {nome}.",
+"Quem trabalha com foco não precisa de sorte. Bora!",
+"Você já venceu na Força Aérea, {nome}. Vencer no mercado é questão de tempo.",
+"Pequenos passos todo dia constroem grandes resultados.",
+"O sucesso é a soma de pequenos esforços repetidos dia após dia.",
+"Não pare quando estiver cansado. Pare quando tiver terminado.",
+"A meta de 10 mil por mês está mais perto do que parece, {nome}. Um cliente de cada vez."
+],
+"a": "present"
+},
+{
+"p": [
+"vou desistir",
+"quero desistir",
+"nao aguento mais",
+"nada da certo",
+"acho que nao vai dar certo"
+],
+"r": [
+"Calma, {nome}. Lembra por que você começou. Descansa hoje se precisar, mas não desiste do sonho.",
+"Todo mundo que chegou lá quis desistir alguma vez. A diferença é que continuou. Você não está sozinho, {nome}."
+],
+"a": "think"
+},
+{
+"p": [
+"frase do dia",
+"uma frase",
+"pensamento do dia",
+"reflexao"
+],
+"r": [
+"Feito é melhor que perfeito.",
+"Quem planta disciplina colhe liberdade.",
+"Grandes coisas nunca vêm da zona de conforto.",
+"O melhor momento pra começar foi ontem. O segundo melhor é agora.",
+"Seja constante, não intenso.",
+"Coragem não é ausência de medo, é agir apesar dele."
+],
+"a": "present"
+},
+{
+"p": [
+"qual a capital do brasil",
+"me fala qual a capital do brasil",
+"me diz qual e capital do brasil",
+"capital do brasil"
+],
+"r": [
+"A capital do Brasil é Brasília."
+],
+"a": "present"
+},
+{
+"p": [
+"qual a capital do ceara",
+"me fala qual a capital do ceara",
+"me diz qual e capital do ceara",
+"capital do ceara"
+],
+"r": [
+"A capital do Ceará é Fortaleza."
+],
+"a": "present"
+},
+{
+"p": [
+"quantos estados tem o brasil",
+"quantos estados o brasil tem"
+],
+"r": [
+"O Brasil tem 26 estados e o Distrito Federal."
+],
+"a": "present"
+},
+{
+"p": [
+"quantos dias tem um ano",
+"quantos dias tem o ano"
+],
+"r": [
+"Um ano tem 365 dias, e 366 nos anos bissextos."
+],
+"a": "present"
+},
+{
+"p": [
+"quantas horas tem um dia",
+"quantos minutos tem uma hora",
+"quantos segundos tem um minuto"
+],
+"r": [
+"Um dia tem 24 horas, cada hora tem 60 minutos e cada minuto tem 60 segundos."
+],
+"a": "present"
+},
+{
+"p": [
+"qual o maior planeta",
+"me fala qual o maior planeta",
+"me diz qual e maior planeta",
+"maior planeta do sistema solar"
+],
+"r": [
+"O maior planeta do Sistema Solar é Júpiter."
+],
+"a": "present"
+},
+{
+"p": [
+"qual o maior pais do mundo",
+"me fala qual o maior pais do mundo",
+"me diz qual e maior pais do mundo",
+"maior pais do mundo"
+],
+"r": [
+"O maior país do mundo em área é a Rússia. O Brasil é o quinto."
+],
+"a": "present"
+},
+{
+"p": [
+"qual o maior oceano",
+"me fala qual o maior oceano",
+"me diz qual e maior oceano",
+"maior oceano"
+],
+"r": [
+"O maior oceano é o Pacífico."
+],
+"a": "present"
+},
+{
+"p": [
+"qual o maior rio do mundo",
+"me fala qual o maior rio do mundo",
+"me diz qual e maior rio do mundo",
+"maior rio do mundo",
+"maior rio do brasil"
+],
+"r": [
+"O Amazonas é o rio com maior volume de água do mundo, e muitos estudos o colocam também como o mais longo."
+],
+"a": "present"
+},
+{
+"p": [
+"quem descobriu o brasil",
+"descobrimento do brasil"
+],
+"r": [
+"A esquadra de Pedro Álvares Cabral chegou ao Brasil em 22 de abril de 1500."
+],
+"a": "present"
+},
+{
+"p": [
+"quando foi a independencia do brasil",
+"independencia do brasil"
+],
+"r": [
+"A independência do Brasil foi proclamada em 7 de setembro de 1822."
+],
+"a": "present"
+},
+{
+"p": [
+"quem inventou o aviao",
+"santos dumont",
+"pai da aviacao"
+],
+"r": [
+"Santos Dumont, brasileiro, é conhecido como o pai da aviação. Voou com o 14-Bis em Paris, em 1906."
+],
+"a": "present"
+},
+{
+"p": [
+"quem inventou a lampada",
+"inventor da lampada"
+],
+"r": [
+"Thomas Edison ficou famoso pela lâmpada incandescente prática, em 1879, mas vários inventores trabalharam nela antes."
+],
+"a": "present"
+},
+{
+"p": [
+"quem inventou a internet",
+"como surgiu a internet",
+"me ensina como surgiu a internet",
+"qual a melhor forma de surgiu a internet",
+"dica para surgiu a internet"
+],
+"r": [
+"A internet nasceu da ARPANET, nos Estados Unidos, no fim dos anos 60. A web, com sites e links, foi criada por Tim Berners-Lee em 1989."
+],
+"a": "present"
+},
+{
+"p": [
+"quanto e a velocidade da luz",
+"velocidade da luz"
+],
+"r": [
+"A luz viaja a quase 300 mil quilômetros por segundo."
+],
+"a": "present"
+},
+{
+"p": [
+"por que o ceu e azul",
+"ceu azul"
+],
+"r": [
+"O céu é azul porque a atmosfera espalha mais a luz azul do sol do que as outras cores."
+],
+"a": "present"
+},
+{
+"p": [
+"quantos ossos tem o corpo humano",
+"ossos do corpo"
+],
+"r": [
+"Um adulto tem 206 ossos."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e inteligencia artificial",
+"me explica inteligencia artificial",
+"significado de inteligencia artificial",
+"o que significa inteligencia artificial",
+"inteligencia artificial o que e",
+"sabe o que e inteligencia artificial",
+"inteligencia artificial",
+"o que e ia",
+"me explica ia",
+"significado de ia",
+"o que significa ia",
+"ia o que e",
+"sabe o que e ia"
+],
+"r": [
+"Inteligência artificial é quando um programa aprende com dados pra fazer coisas que pareciam exigir inteligência humana, como conversar, reconhecer imagens ou prever resultados."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e um algoritmo",
+"me explica algoritmo",
+"significado de algoritmo",
+"o que significa algoritmo",
+"algoritmo o que e",
+"sabe o que e algoritmo",
+"algoritmo"
+],
+"r": [
+"Algoritmo é uma sequência de passos pra resolver um problema. Nas redes sociais, é o sistema que decide o que cada pessoa vê."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e python",
+"me explica python",
+"significado de python",
+"o que significa python",
+"python o que e",
+"sabe o que e python",
+"python"
+],
+"r": [
+"Python é uma linguagem de programação simples e poderosa. Eu mesmo sou feito em Python, {nome}!"
+],
+"a": "present"
+},
+{
+"p": [
+"o que e html",
+"me explica html",
+"significado de html",
+"o que significa html",
+"html o que e",
+"sabe o que e html",
+"html"
+],
+"r": [
+"HTML é a linguagem que monta a estrutura das páginas da internet: títulos, textos, imagens e botões."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e um dominio",
+"me explica dominio",
+"significado de dominio",
+"o que significa dominio",
+"dominio o que e",
+"sabe o que e dominio",
+"dominio de site"
+],
+"r": [
+"Domínio é o endereço do site, como bravusmidia.com.br. No Brasil, os .br são registrados no Registro.br."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e hospedagem",
+"me explica hospedagem",
+"significado de hospedagem",
+"o que significa hospedagem",
+"hospedagem o que e",
+"sabe o que e hospedagem",
+"hospedagem de site"
+],
+"r": [
+"Hospedagem é o computador na internet onde ficam os arquivos do site, ligado o tempo todo."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e cnpj",
+"me explica cnpj",
+"significado de cnpj",
+"o que significa cnpj",
+"cnpj o que e",
+"sabe o que e cnpj",
+"cnpj",
+"como abrir cnpj",
+"me ensina como abrir cnpj",
+"qual a melhor forma de abrir cnpj",
+"dica para abrir cnpj",
+"abrir empresa"
+],
+"r": [
+"CNPJ é o cadastro da empresa na Receita Federal. Pra começar, muita gente abre como MEI, se a atividade e o faturamento se encaixarem. Vale confirmar com um contador qual é o melhor formato pra agência."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e mei",
+"me explica mei",
+"significado de mei",
+"o que significa mei",
+"mei o que e",
+"sabe o que e mei",
+"mei"
+],
+"r": [
+"MEI é o Microempreendedor Individual: um jeito simplificado de ter CNPJ, com imposto mensal fixo e limite de faturamento anual. Nem toda atividade é permitida, então confere com um contador."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e pix",
+"me explica pix",
+"significado de pix",
+"o que significa pix",
+"pix o que e",
+"sabe o que e pix",
+"pix"
+],
+"r": [
+"Pix é o pagamento instantâneo do Banco Central: cai na hora, a qualquer momento, inclusive fim de semana."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e nota fiscal",
+"me explica nota fiscal",
+"significado de nota fiscal",
+"o que significa nota fiscal",
+"nota fiscal o que e",
+"sabe o que e nota fiscal",
+"nota fiscal de servico",
+"nfse"
+],
+"r": [
+"Nota fiscal de serviço é o documento que registra a prestação do serviço e os impostos. Quem tem CNPJ emite pelo sistema da prefeitura ou do governo."
+],
+"a": "present"
+},
+{
+"p": [
+"quanto e 2 mais 2",
+"quanto e dois mais dois"
+],
+"r": [
+"Dois mais dois é quatro, {nome}. Fácil demais pra mim!"
+],
+"a": "happy"
+},
+{
+"p": [
+"fortaleza",
+"o que tem em fortaleza",
+"pontos turisticos de fortaleza"
+],
+"r": [
+"Fortaleza tem a Praia do Futuro, a Beira-Mar, o Dragão do Mar, o Mercado Central e a Ponte dos Ingleses. Sol o ano inteiro!"
+],
+"a": "present"
+},
+{
+"p": [
+"comida tipica do ceara",
+"comida cearense",
+"o que comer no ceara"
+],
+"r": [
+"Baião de dois, carne de sol, paçoca, caranguejo na Praia do Futuro e tapioca. Deu fome, {nome}!"
+],
+"a": "happy"
+},
+{
+"p": [
+"forca aerea",
+"aeronautica",
+"fab"
+],
+"r": [
+"A Força Aérea Brasileira cuida do espaço aéreo do país. Disciplina de militar ajuda muito no empreendedorismo, né {nome}?"
+],
+"a": "present"
+}
+]

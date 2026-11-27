@@ -12,7 +12,7 @@ import sys, os, re, json, math, time, random, threading, tempfile, datetime
 import logging, unicodedata, webbrowser, subprocess, glob, socket, collections
 from array import array
 
-VERSAO = "1.15.0"
+VERSAO = "2.0.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 LOG_PATH = os.path.join(APP_DIR, "robo_bravus.log")
@@ -21,6 +21,13 @@ ICON_PATH = os.path.join(APP_DIR, "robo_bravus.ico")
 logging.basicConfig(filename=LOG_PATH, level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(message)s", encoding="utf-8")
 log = logging.getLogger("bravus")
+
+try:   # conhecimento proprio: repertorio, ensinamentos, PDFs, internet e memoria na nuvem
+    sys.path.insert(0, APP_DIR)
+    import conhecimento as K
+except Exception as _e:  # pragma: no cover
+    K = None
+    log.warning("conhecimento indisponivel: %s", _e)
 
 from PySide6.QtCore import Qt, QTimer, QPointF, QRectF, QRect, Signal, QObject, QUrl
 from PySide6.QtGui import (QPainter, QColor, QPen, QBrush, QRadialGradient, QLinearGradient,
@@ -68,6 +75,11 @@ DEFAULTS = {
     "cidade": "Fortaleza - CE",
     "ia_busca": True,         # IA pesquisa na internet para responder (clima, noticias, precos...)
     "relogio_fixo": False,
+    "nuvem_codigo": "",       # memoria na nuvem (Supabase) - codigo colado no menu, nunca vai pro GitHub
+    "cerebro_url": "",        # cerebro de IA proprio (Hugging Face, Oracle ou Ollama no PC) - formato OpenAI
+    "cerebro_chave": "",
+    "cerebro_modelo": "",
+    "pasta_conhecimento": "",
     "primeira_vez": True,
     "ultima_saudacao": "",
 }
@@ -429,9 +441,8 @@ class Brain:
         m = re.search(r"(?:pesquis\w*|procur\w*|busc\w*|toca|tocar|coloca)(?: no google| no youtube)?(?: sobre| por)? (.+)", n)
         if m:
             q = m.group(1).replace("no youtube", "").replace("no google", "").strip()
-            tem_ia = bool(self.cfg.get("ia_chave_gemini", "").strip() or self.cfg.get("ia_chave_anthropic", "").strip())
-            if q and tem_ia and not has("youtube", "toca", "tocar", "musica", "abre", "abrir", "mostra", "no google"):
-                return None          # a IA pesquisa na internet e responde falando
+            if q and not has("youtube", "toca", "tocar", "musica", "abre", "abrir", "mostra", "no google"):
+                return None          # Wikipedia / IA respondem falando; se ninguem souber, abre o Google
             if q:
                 if "youtube" in n or has("toca", "tocar", "musica"):
                     url = "https://www.youtube.com/results?search_query=" + q.replace(" ", "+")
@@ -440,36 +451,35 @@ class Brain:
                 return r(f"Pesquisando {q} pra você, {nome}.", "point", open_url=url)
 
         # Acoes do corpo
-        if has("senta", "sentar", "se senta", "fica sentado"):
-            return r(f"Sentadinho aqui, {nome}.", "sit")
-        if has("levanta", "fica de pe", "flutua"):
-            return r("De pé e flutuando!", "stand")
-        if has("coca a cabeca", "cocar a cabeca", "coca cabeca"):
-            return r("Hmm, deixa eu coçar a cabeça aqui...", "scratch")
-        if has("pensa", "pense", "pensar"):
-            return r("Deixa eu pensar um pouquinho...", "think")
-        if has("acena", "da tchauzinho", "da um tchau"):
-            return r(f"Oi, {nome}!", "wave")
-        if has("danca", "dancar", "dance", "faz uma danca"):
-            return r(f"Olha só, {nome}!", "dance")
-        if has("pula", "pular", "da um pulo"):
-            return r("Upa!", "jump")
-        if has("vai dormir", "dorme", "descansa", "pode dormir"):
-            return r(f"Tá bom, {nome}. Vou tirar um cochilo. Me chama se precisar.", "sleep")
-        if has("acorda", "acordar"):
-            return r(f"Acordei, {nome}! Pronto pra ajudar.", "wake")
-        if has("silencio", "fica quieto", "fique quieto", "modo mudo", "sem voz"):
-            return r(f"Certo, {nome}. Vou ficar só no texto.", None, mute=True)
-        if has("pode falar", "volta a falar", "liga a voz", "ativa a voz"):
-            return r(f"Voz ligada de novo, {nome}!", "happy", mute=False)
-        if has("para de ouvir", "pare de ouvir", "desliga a escuta", "desliga o microfone"):
-            return r(f"Ok, {nome}. Só vou ouvir quando você clicar em mim.", None, listen=False)
-        if has("piada", "me faz rir", "algo engracado"):
-            return r(random.choice(PIADAS), "happy", chat=True)
-        if has("motiva", "motivacao", "frase motivacional", "me anima"):
-            return r(f"{nome}, {random.choice(MOTIVACAO)}", "present")
+        if len(n.split()) <= 6:
+            if has("senta", "sentar", "se senta", "fica sentado"):
+                return r(f"Sentadinho aqui, {nome}.", "sit")
+            if has("levanta", "fica de pe", "flutua"):
+                return r("De pé e flutuando!", "stand")
+            if has("coca a cabeca", "cocar a cabeca", "coca cabeca"):
+                return r("Hmm, deixa eu coçar a cabeça aqui...", "scratch")
+            if has("pensa", "pense", "pensar"):
+                return r("Deixa eu pensar um pouquinho...", "think")
+            if has("acena", "da tchauzinho", "da um tchau"):
+                return r(f"Oi, {nome}!", "wave")
+            if has("danca", "dancar", "dance", "faz uma danca"):
+                return r(f"Olha só, {nome}!", "dance")
+            if has("pula", "pular", "da um pulo"):
+                return r("Upa!", "jump")
+            if has("vai dormir", "dorme", "descansa", "pode dormir"):
+                return r(f"Tá bom, {nome}. Vou tirar um cochilo. Me chama se precisar.", "sleep")
+            if has("acorda", "acordar"):
+                return r(f"Acordei, {nome}! Pronto pra ajudar.", "wake")
+            if has("silencio", "fica quieto", "fique quieto", "modo mudo", "sem voz"):
+                return r(f"Certo, {nome}. Vou ficar só no texto.", None, mute=True)
+            if has("pode falar", "volta a falar", "liga a voz", "ativa a voz"):
+                return r(f"Voz ligada de novo, {nome}!", "happy", mute=False)
+            if has("para de ouvir", "pare de ouvir", "desliga a escuta", "desliga o microfone"):
+                return r(f"Ok, {nome}. Só vou ouvir quando você clicar em mim.", None, listen=False)
 
-        # Conversa
+        # Conversa curta (cumprimentos). Frases maiores vao para o repertorio / conhecimento
+        if len(n.split()) > 5:
+            return None
         parts, act = [], None
         if has("bom dia"):
             parts.append(f"Bom dia, {nome}! {random.choice(MOTIVACAO)}"); act = "wave"
@@ -481,25 +491,8 @@ class Brain:
             parts.append(f"Oi, {nome}! Em que posso ajudar?"); act = "wave"
         if has("tudo bem", "como voce esta", "como vai", "tudo certo", "beleza"):
             parts.append(f"Estou ótimo, obrigado por perguntar, {nome}! E com você, tudo bem?"); act = act or "happy"
-        if parts:
+        if parts and len(parts) > 1:      # "bom dia, tudo bem?" -> responde as duas coisas juntas
             return r(" ".join(parts), act, chat=True)
-
-        if has("estou bem", "to bem", "tudo otimo", "tudo tranquilo"):
-            return r(f"Que bom, {nome}! Fico feliz em saber.", "happy", chat=True)
-        if has("quem e voce", "seu nome", "como voce se chama", "quem te criou", "o que voce e"):
-            return r(f"Eu sou o {robo}, o assistente da Bravus Mídia. Fui criado pra ajudar você, {nome}, todos os dias.", "present", chat=True)
-        if has("o que voce faz", "o que voce sabe", "ajuda", "comandos"):
-            return r(f"Eu te lembro de beber água, digo as horas, abro sites, pesquiso no Google, "
-                     f"crio lembretes e converso com você, {nome}. É só me chamar de {robo}.", "present")
-        if has("obrigado", "obrigada", "valeu", "agradeco"):
-            return r(f"Por nada, {nome}! Sempre às ordens.", "happy", chat=True)
-        if has("tchau", "ate logo", "ate mais", "falou"):
-            return r(f"Até logo, {nome}! Eu fico aqui se precisar.", "wave", chat=True)
-        if has("te amo", "gosto de voce", "voce e legal", "voce e demais"):
-            return r(f"Que gentileza, {nome}! Também gosto muito de trabalhar com você.", "happy", chat=True)
-        if has("bravus midia", "minha agencia", "a agencia"):
-            return r(f"A Bravus Mídia trabalha com tráfego pago, sites, landing pages, automações e mentoria. "
-                     f"E vai escalar muito, {nome}!", "present")
         return None
 
 
@@ -710,7 +703,8 @@ def http_sse(url, body, headers=None, timeout=25):
 
 
 class AIWorker(QObject):
-    """Cerebro de IA: Gemini (Google, tem plano gratis) ou Claude (Anthropic, pago por uso)."""
+    """Cerebro de IA (opcional). Ordem: cerebro proprio (servidor seu, IA de codigo aberto) ->
+    Gemini (Google) -> Claude (Anthropic). O robo funciona sem nenhum deles."""
     answered = Signal(int, str)   # (id do pedido, resposta completa)
     delta = Signal(int, str)      # (id do pedido, pedacinho da resposta) -> o robo ja vai falando
 
@@ -721,6 +715,8 @@ class AIWorker(QObject):
         self.req = 0
 
     def provider(self):
+        if self.cfg.get("cerebro_url", "").strip():
+            return "cerebro"
         if self.cfg.get("ia_chave_gemini", "").strip():
             return "gemini"
         if self.cfg.get("ia_chave_anthropic", "").strip():
@@ -730,12 +726,50 @@ class AIWorker(QObject):
     def available(self):
         return self.provider() is not None
 
-    def ask(self, text):
+    def ask(self, text, contexto=None):
         self.req += 1
-        threading.Thread(target=self._run, args=(self.req, text), daemon=True).start()
+        threading.Thread(target=self._run, args=(self.req, text, contexto), daemon=True).start()
         return self.req
 
-    def system_prompt(self):
+    def contexto_txt(self, contexto):
+        if not contexto:
+            return ""
+        partes = []
+        for t in contexto[:3]:
+            fonte = os.path.splitext(t.get("fonte") or "documento")[0]
+            partes.append(f"[{fonte}" + (f", pág. {t['pagina']}" if t.get("pagina") else "") + f"] {t.get('trecho', '')[:900]}")
+        return (" Use estas informações dos documentos de " + self.cfg["nome_usuario"] +
+                " se ajudarem a responder (diga de qual documento veio): " + " | ".join(partes))
+
+    def _cerebro(self, text, on_delta, contexto=None):
+        """IA de codigo aberto no SEU servidor (Hugging Face, Oracle) ou no PC (Ollama). Formato OpenAI."""
+        nome, robo = self.cfg["nome_usuario"], self.cfg["nome_robo"]
+        agr = agora()
+        sistema = (f"Você é o {robo}, robô assistente da Bravus Mídia (agência de marketing digital e tráfego pago de "
+                   f"Fortaleza). Fala com {nome}, o CEO. Hoje é {DIAS[agr.weekday()]}, {agr.day}/{agr.month}/{agr.year}, "
+                   f"{agr.hour}h{agr.minute:02d}. Responda sempre em português do Brasil, como um amigo, de forma curta "
+                   f"(1 a 3 frases), sem emojis, listas ou markdown, porque a resposta será falada. Se não souber algo, "
+                   f"diga que não sabe; nunca invente números, notícias ou fatos.") + self.contexto_txt(contexto)
+        msgs = [{"role": "system", "content": sistema}]
+        for q, a in self.history[-6:]:
+            msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
+        msgs.append({"role": "user", "content": text})
+        url = self.cfg["cerebro_url"].strip().rstrip("/")
+        if not url.endswith("/chat/completions"):
+            url += "/chat/completions" if url.endswith("/v1") else "/v1/chat/completions"
+        hdr = {}
+        if self.cfg.get("cerebro_chave", "").strip():
+            hdr["Authorization"] = "Bearer " + self.cfg["cerebro_chave"].strip()
+        body = {"model": self.cfg.get("cerebro_modelo") or "bravus", "messages": msgs, "stream": True,
+                "max_tokens": 220, "temperature": 0.7}
+        out = []
+        for ev in http_sse(url, body, hdr, timeout=90):
+            t = ((ev.get("choices") or [{}])[0].get("delta") or {}).get("content") or ""
+            if t:
+                out.append(t); on_delta(t)
+        return "".join(out).strip()
+
+    def system_prompt(self, contexto=None):
         nome, robo = self.cfg["nome_usuario"], self.cfg["nome_robo"]
         agr = agora()
         estilo = ""
@@ -762,13 +796,14 @@ class AIWorker(QObject):
                 f"pergunte curto o que ele precisa. "
                 f"No computador você só controla o navegador, e SÓ quando ele pedir claramente para ABRIR, MOSTRAR ou TOCAR "
                 f"algo na tela (perguntas de informação você responde falando, sem abrir nada): aí responda curto e coloque no final UMA destas marcações: [SITE:https://endereco] para abrir um site, "
-                f"[PESQUISAR:termo] para pesquisar no Google ou [YOUTUBE:termo] para procurar no YouTube.")
+                f"[PESQUISAR:termo] para pesquisar no Google ou [YOUTUBE:termo] para procurar no YouTube."
+                + self.contexto_txt(contexto))
 
     # modos para responder rapido (sem "pensar" demais); o primeiro que o modelo aceitar fica salvo
     RAPIDO = [{"thinkingConfig": {"thinkingBudget": 0}}, {"thinkingConfig": {"thinkingLevel": "minimal"}},
               {"thinkingConfig": {"thinkingLevel": "low"}}, {}]
 
-    def _gemini(self, text, on_delta):
+    def _gemini(self, text, on_delta, contexto=None):
         key = self.cfg["ia_chave_gemini"].strip()
         contents = []
         for q, a in self.history[-6:]:
@@ -783,7 +818,7 @@ class AIWorker(QObject):
         def call(model, modo):
             gen = {"maxOutputTokens": 220, "temperature": 0.8}
             gen.update(self.RAPIDO[modo])
-            body = {"system_instruction": {"parts": [{"text": self.system_prompt()}]}, "contents": contents,
+            body = {"system_instruction": {"parts": [{"text": self.system_prompt(contexto)}]}, "contents": contents,
                     "generationConfig": gen}
             if self.cfg.get("ia_busca", True) and not getattr(self, "_sem_busca", False):
                 body["tools"] = [{"google_search": {}}]
@@ -848,13 +883,13 @@ class AIWorker(QObject):
                 out.append(t); on_delta(t)
         return "".join(out).strip()
 
-    def _anthropic(self, text, on_delta):
+    def _anthropic(self, text, on_delta, contexto=None):
         msgs = []
         for q, a in self.history[-6:]:
             msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
         msgs.append({"role": "user", "content": text})
         body = {"model": self.cfg.get("ia_modelo", "claude-haiku-5-5"), "max_tokens": 300,
-                "system": self.system_prompt(), "messages": msgs, "stream": True}
+                "system": self.system_prompt(contexto), "messages": msgs, "stream": True}
         if self.cfg.get("ia_busca", True) and not getattr(self, "_sem_busca_claude", False):
             body["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 2}]
         hdr = {"x-api-key": self.cfg["ia_chave_anthropic"].strip(), "anthropic-version": "2023-06-01"}
@@ -875,7 +910,7 @@ class AIWorker(QObject):
                 out.append(t); on_delta(t)
         return "".join(out).strip()
 
-    def _run(self, rid, text):
+    def _run(self, rid, text, contexto=None):
         nome = self.cfg["nome_usuario"]
         self._trocou = False
         parcial = []
@@ -888,7 +923,13 @@ class AIWorker(QObject):
             self.delta.emit(rid, re.sub(r"[*#_`]", "", t))
         emit = lambda m: self.answered.emit(rid, m)
         try:
-            out = self._gemini(text, on_delta) if self.provider() == "gemini" else self._anthropic(text, on_delta)
+            prov = self.provider()
+            if prov == "cerebro":
+                out = self._cerebro(text, on_delta, contexto)
+            elif prov == "gemini":
+                out = self._gemini(text, on_delta, contexto)
+            else:
+                out = self._anthropic(text, on_delta, contexto)
             out = re.sub(r"[*#_`]", "", out).strip()
             log.info("IA: resposta completa em %.1fs", time.monotonic() - t0)
             if out:
@@ -900,7 +941,10 @@ class AIWorker(QObject):
                 emit(re.sub(r"[*#_`]", "", "".join(parcial)).strip())
                 return
             msg = str(e)
-            if any(x in msg.lower() for x in ("503", "unavailable", "high demand", "overloaded")):
+            if self.provider() == "cerebro":
+                motivo = "demorou demais" if "timed out" in msg.lower() or "timeout" in msg.lower() else "está desligado ou sem internet"
+                emit(f"{nome}, meu cérebro na nuvem {motivo}. Se ele estava dormindo, me pergunta de novo em um minutinho.")
+            elif any(x in msg.lower() for x in ("503", "unavailable", "high demand", "overloaded")):
                 emit(f"{nome}, a inteligência artificial do Google está muito ocupada agora. Me pergunta de novo daqui a pouquinho.")
             elif "429" in msg or "quota" in msg.lower():
                 emit(f"{nome}, usei todas as perguntas grátis por agora. Daqui a pouco eu volto a responder.")
@@ -2347,6 +2391,42 @@ def render_icon(size=256):
 # ----------------------------------------------------------------------------
 # Janela flutuante
 # ----------------------------------------------------------------------------
+class KnowWorker(QObject):
+    """Procura a resposta no conhecimento proprio (fora da tela, para o robo nao travar)."""
+    done = Signal(int, object, str)     # (id do pedido, resultado, texto perguntado)
+    aviso = Signal(str)                 # mensagens de progresso (ex.: lendo PDFs)
+    fim = Signal(str)                   # terminou uma tarefa longa: o robo fala o resultado
+
+    def __init__(self, cfg):
+        super().__init__()
+        self.cfg = cfg
+        self.req = 0
+        self.k = None
+        try:
+            self.k = K.Conhecimento(cfg) if K else None
+        except Exception as e:
+            log.warning("conhecimento falhou ao carregar: %s", e)
+
+    def ask(self, text, ia_ligada):
+        self.req += 1
+        rid = self.req
+
+        def run():
+            res = None
+            try:
+                if self.k:
+                    res = self.k.responder(text, ia_ligada=ia_ligada, internet=True)
+            except Exception as e:
+                log.warning("conhecimento: %s", e)
+            self.done.emit(rid, res, text)
+        threading.Thread(target=run, daemon=True).start()
+        return rid
+
+    def registrar(self, pergunta, resposta, origem):
+        if self.k:
+            self.k.nuvem.em_segundo_plano("robo_registrar", p_pergunta=pergunta, p_resposta=resposta or "", p_origem=origem or "")
+
+
 class RobotWindow(QWidget):
     def __init__(self, cfg):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
@@ -2361,6 +2441,11 @@ class RobotWindow(QWidget):
         self.ai = AIWorker(cfg)
         self.ai.answered.connect(self.on_ai)
         self.ai.delta.connect(self.on_ai_delta)
+        self.know = KnowWorker(cfg)
+        self.know.done.connect(self.on_know)
+        self.know.aviso.connect(lambda t: self.show_status(t, 6))
+        self.know.fim.connect(lambda t: self.say(t, "happy"))
+        self.know_req, self.pending_ensino, self.ultima_fala = 0, None, ""
         self.ai_req, self.ai_buf, self.ai_falando, self.ai_dito = 0, "", False, ""
         self.voice = Voice(cfg)
         self.voice.talking_changed.connect(self.on_talking)
@@ -2472,6 +2557,8 @@ class RobotWindow(QWidget):
             self.sleeping = False
         self.bubble_text = text
         self.bubble_kind = "say"
+        if text:
+            self.ultima_fala = text
         self.bubble_until = self.m.t + (hold or max(4.0, len(text) * 0.075))
         if action:
             self.do_action(action)
@@ -2983,9 +3070,29 @@ class RobotWindow(QWidget):
                 return
             self.say(f"Tudo bem, {self.nome}, não vou fazer nada.", "happy")
             return
+        ens = self.pending_ensino
+        self.pending_ensino = None
+        nn = norm(text)
+        if ens and (re.match(r"^(que|qual|quais|quem|como|onde|quando|porque|quanto|quantos|quantas|cade|abre|abrir|toca|pesquisa)\b", nn)
+                    or re.match(r"^(obrigad\w*|valeu|ok|tchau|oi|ola|bom dia|boa tarde|boa noite|tudo bem)$", nn)):
+            ens = None                       # parece outra pergunta / conversa: nao guarda como resposta
+        if ens and time.monotonic() - ens[1] < 60 and self.know.k:
+            if re.match(r"^(nao|deixa|esquece|depois|agora nao|nada|nao precisa|cancela)\b", nn) and len(nn.split()) <= 4:
+                self.say(f"Tudo bem, {self.nome}. Fica pra próxima.", "happy")
+                return
+            resp = re.sub(r"^(?:a resposta e|responde|responda|e|fala|diz|diga)\s+(?:que\s+)?", "", text.strip(), flags=re.I)
+            self.know.k.ensinar(ens[0], resp)
+            self.say(f"Aprendi, {self.nome}! Da próxima vez que você perguntar isso, eu já sei.", "happy")
+            return
         res = self.brain.respond(text)
         if res is not None and res.get("chat") and self.ai.available() and len(text.split()) > 3:
             res = None   # pergunta de verdade: deixa a IA responder
+        if res is None and self.know.k is not None and not getattr(self, "_pular_conhecimento", False):
+            self.bubble_kind = "thinking"
+            self.show_status("Hmm...", 8)
+            self.know_req = self.know.ask(text, self.ai.available())
+            return
+        self._pular_conhecimento = False
         if res is None:
             if self.ai.available():
                 self.bubble_kind = "thinking"
@@ -2996,7 +3103,8 @@ class RobotWindow(QWidget):
                 self.voice.stop()
                 self.ai_esperando = True
                 self.ai_buf, self.ai_falando, self.ai_dito = "", False, ""
-                self.ai_req = self.ai.ask(text)
+                self.ai_req = self.ai.ask(text, getattr(self, "_contexto", None))
+                self._contexto = None
             else:
                 self.say(random.choice([
                     f"Ainda não sei responder isso, {self.nome}. Clique em mim com o botão direito, em Configurar IA, e eu passo a responder tudo!",
@@ -3030,6 +3138,47 @@ class RobotWindow(QWidget):
         if res.get("confirm"):
             self.pending_confirm = (res["confirm"], time.monotonic())
             self.listen_after_speech = True
+
+    PESQUISA = re.compile(r"(?:pesquis\w*|procur\w*|busc\w*)(?: no google)?(?: sobre| por)? (.+)")
+
+    def on_know(self, rid, res, text):
+        """Resposta do conhecimento proprio. Se nao souber: IA (se tiver) -> Google (se pediu pesquisa) -> pede pra ensinar."""
+        if rid != self.know_req:
+            return
+        n = norm(text)
+        if re.match(r"^(?:me )?(?:fala|conta|explica)(?: um pouco)? mais|^continua|^e depois", n) and self.know.k:
+            mais = self.know.k.fala_mais()
+            if mais:
+                self.say(mais, "talk" if len(mais) > 80 else "present")
+                return
+        if res and res.get("reply"):
+            reply = res["reply"]
+            if reply == "__repetir__":
+                self.say(self.ultima_fala or f"Eu ainda não tinha falado nada, {self.nome}.", "present")
+                return
+            self.say(reply, res.get("action") or ("talk" if len(reply) > 80 else "present"))
+            log.info("conhecimento (%s, %.2f)", res.get("origem"), res.get("nota") or 0)
+            self.know.registrar(text, reply, res.get("origem"))
+            return
+        if self.ai.available():
+            self._contexto = (res or {}).get("contexto")
+            self._pular_conhecimento = True
+            self.handle_text(text)
+            return
+        m = self.PESQUISA.search(n)
+        if m:
+            import urllib.parse
+            q = m.group(1).strip()
+            self.say(f"Não achei uma resposta pronta, {self.nome}. Vou abrir o Google com {q}.", "point")
+            QTimer.singleShot(900, lambda: webbrowser.open("https://www.google.com/search?q=" + urllib.parse.quote_plus(q)))
+            return
+        self.pending_ensino = (text, time.monotonic())
+        self.listen_after_speech = True
+        self.say(random.choice([
+            f"Essa eu ainda não sei, {self.nome}. Quer me ensinar? É só me falar a resposta agora.",
+            f"Hmm, ainda não aprendi isso, {self.nome}. Me fala a resposta que eu guardo pra sempre.",
+            f"Não sei essa ainda, {self.nome}. Me ensina? Fala a resposta, ou diz: deixa.",
+        ]), "scratch")
 
     def run_pc(self, c):
         try:
@@ -3112,6 +3261,8 @@ class RobotWindow(QWidget):
         if rid != self.ai_req:
             return
         self.ai_esperando = False
+        if self.ai.history:
+            self.know.registrar(self.ai.history[-1][0], text, "ia-" + str(self.ai.provider()))
         for tipo, valor in re.findall(r"\[(SITE|PESQUISAR|YOUTUBE):\s*([^\]]+)\]", text, re.I):
             tipo, valor = tipo.upper(), valor.strip()
             if tipo == "SITE" and re.match(r"https?://", valor):
@@ -3229,7 +3380,17 @@ class RobotWindow(QWidget):
         if sys.platform == "win32":
             add("🚀  Iniciar com o Windows", self.toggle_autostart, os.path.exists(startup_path()))
         mn.addSeparator()
-        add("🧠  Configurar IA (responder tudo)" + ("  ✓" if self.ai.available() else ""), self.config_ai)
+        kn = mn.addMenu("📚  Conhecimento e memória")
+        add("📄  Aprender PDFs de uma pasta...", self.aprender_pdfs, menu=kn)
+        add("📊  O que eu já sei", self.o_que_sei, menu=kn)
+        add("🎓  Como me ensinar", lambda: self.say(
+            f"Fala assim, {self.nome}: quando eu perguntar qual o horário do almoço, responde meio-dia. "
+            f"Ou: aprende que o Pix da Bravus é tal coisa. Pra apagar: esquece tal coisa.", "present"), menu=kn)
+        kn.addSeparator()
+        add("☁️  Conectar memória na nuvem" + ("  ✓" if self.know.k and self.know.k.nuvem.ativa() else ""),
+            self.config_nuvem, menu=kn)
+        add("🧠  Cérebro próprio (servidor de IA)" + ("  ✓" if self.cfg.get("cerebro_url") else ""), self.config_cerebro, menu=kn)
+        add("🧠  Configurar IA (Gemini / Claude)" + ("  ✓" if (self.cfg.get("ia_chave_gemini") or self.cfg.get("ia_chave_anthropic")) else ""), self.config_ai)
         add(f"🔄  Procurar atualização (v{VERSAO})", self.manual_update)
         add("📋  Ver registro (para suporte)", lambda: subprocess.Popen(["notepad", LOG_PATH]) if sys.platform == "win32" else None)
         add("⚙️  Abrir configurações", lambda: os.startfile(CONFIG_PATH) if sys.platform == "win32" else None)
@@ -3255,9 +3416,110 @@ class RobotWindow(QWidget):
         save_config(self.cfg)
         if k:
             self.say(f"Chave salva, {self.nome}! Agora pode me perguntar qualquer coisa. Vou testar...", "happy")
-            QTimer.singleShot(4500, lambda: self.handle_text("Se apresente em uma frase curta e diga que está pronto pra ajudar."))
+            QTimer.singleShot(4500, self.ai_teste)
         else:
             self.say(f"Chave removida, {self.nome}.")
+
+    def aprender_pdfs(self):
+        from PySide6.QtWidgets import QFileDialog
+        if not self.know.k:
+            self.say(f"Meu módulo de conhecimento não carregou, {self.nome}. Tenta atualizar o robô.", "scratch")
+            return
+        ini = self.cfg.get("pasta_conhecimento") or os.path.join(os.path.expanduser("~"), "Documents")
+        pasta = QFileDialog.getExistingDirectory(None, "Escolha a pasta com os PDFs para o Bravus aprender", ini)
+        if not pasta:
+            return
+        self.cfg["pasta_conhecimento"] = pasta; save_config(self.cfg)
+        self.say(f"Beleza, {self.nome}! Vou ler os PDFs dessa pasta. Pode continuar usando o PC, eu aviso quando terminar.", "think")
+        k, nome = self.know.k, self.nome
+
+        def run():
+            try:
+                feitos, erros = k.aprender_pasta(pasta, aviso=self.know.aviso.emit)
+                trechos = sum(n for _, n in feitos)
+                if not feitos and not erros:
+                    msg = f"Não achei PDF novo nessa pasta, {nome}. Os que estão lá eu já tinha aprendido."
+                else:
+                    msg = f"Pronto, {nome}! Aprendi {len(feitos)} PDF{'s' if len(feitos) != 1 else ''}, com {trechos} trechos."
+                    if erros:
+                        msg += f" {len(erros)} não deu pra ler, provavelmente são escaneados: " + ", ".join(e[0] for e in erros[:3]) + "."
+                    msg += " Agora é só me perguntar."
+            except Exception as e:
+                log.warning("aprender pdfs: %s", e)
+                msg = f"Deu um problema lendo os PDFs, {nome}: {e}"
+            self.know.fim.emit(msg)
+        threading.Thread(target=run, daemon=True).start()
+
+    def o_que_sei(self):
+        if not self.know.k:
+            self.say(f"Meu módulo de conhecimento não carregou, {self.nome}.", "scratch")
+            return
+        t = self.know.k.total()
+        nuvem = "conectada" if self.know.k.nuvem.ativa() else "ainda não conectada"
+        cerebro = "ligado" if self.ai.available() else "desligado"
+        self.say(f"Eu sei responder {t['perguntas']} perguntas de {t['assuntos']} assuntos do meu repertório, "
+                 f"{t['ensinamentos']} coisas que você me ensinou e {t['documentos']} documentos com {t['trechos']} trechos. "
+                 f"Memória na nuvem {nuvem}, cérebro de IA {cerebro}. E ainda pesquiso clima, dólar, notícias e Wikipédia.", "present")
+
+    def config_nuvem(self):
+        txt, ok = QInputDialog.getText(
+            self, "Robô Bravus - Memória na nuvem",
+            "Cole aqui o código da memória na nuvem (o Claude te passa).\n"
+            "Com ele, o que você me ensina e os PDFs ficam guardados no Supabase\n"
+            "e funcionam em qualquer computador.\n\nPara desconectar, deixe em branco e clique OK.")
+        if not ok:
+            return
+        self.cfg["nuvem_codigo"] = txt.strip(); save_config(self.cfg)
+        if not txt.strip():
+            self.say(f"Memória na nuvem desconectada, {self.nome}. Continuo lembrando de tudo aqui no PC.")
+            return
+        if not (self.know.k and self.know.k.nuvem.ativa()):
+            self.say(f"Esse código não parece certo, {self.nome}. Confere se colou ele inteiro.", "scratch")
+            return
+        k, nome = self.know.k, self.nome
+
+        def run():
+            try:
+                k.nuvem.rpc("robo_fontes")
+                k.sincronizar()
+                msg = f"Memória na nuvem conectada, {nome}! Agora tudo que você me ensinar fica guardado lá também."
+            except Exception as e:
+                msg = f"Não consegui falar com a nuvem, {nome}: {str(e)[:120]}"
+            self.know.fim.emit(msg)
+        threading.Thread(target=run, daemon=True).start()
+
+    def config_cerebro(self):
+        url, ok = QInputDialog.getText(
+            self, "Robô Bravus - Cérebro próprio",
+            "Endereço do seu servidor de IA (formato OpenAI). Exemplos:\n"
+            "• Hugging Face:  https://SEU-USUARIO-bravus-cerebro.hf.space/v1\n"
+            "• Ollama no PC:  http://127.0.0.1:11434/v1\n\n"
+            "Para desligar o cérebro, deixe em branco e clique OK.", text=self.cfg.get("cerebro_url", ""))
+        if not ok:
+            return
+        self.cfg["cerebro_url"] = url.strip()
+        if url.strip():
+            chave, ok2 = QInputDialog.getText(self, "Robô Bravus - Cérebro próprio",
+                                              "Senha do servidor (a mesma que você colocou no Hugging Face).\n"
+                                              "No Ollama pode deixar em branco.", text=self.cfg.get("cerebro_chave", ""))
+            if ok2:
+                self.cfg["cerebro_chave"] = chave.strip()
+            if "11434" in url:
+                modelo, ok3 = QInputDialog.getText(self, "Robô Bravus - Cérebro próprio",
+                                                   "Nome do modelo no Ollama (ex.: qwen2.5:1.5b):",
+                                                   text=self.cfg.get("cerebro_modelo") or "qwen2.5:1.5b")
+                if ok3:
+                    self.cfg["cerebro_modelo"] = modelo.strip()
+        save_config(self.cfg)
+        if url.strip():
+            self.say(f"Cérebro configurado, {self.nome}! Vou testar...", "think")
+            QTimer.singleShot(2500, lambda: self.ai_teste())
+        else:
+            self.say(f"Cérebro desligado, {self.nome}. Continuo respondendo com meu conhecimento próprio.")
+
+    def ai_teste(self):
+        self._pular_conhecimento = True
+        self.handle_text("Se apresente em uma frase curta e diga que está pronto pra ajudar.")
 
     def toggle_water(self):
         self.cfg["lembrete_agua_ativo"] = not self.cfg.get("lembrete_agua_ativo", True)

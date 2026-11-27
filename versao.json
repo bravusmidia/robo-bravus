@@ -1,6 +1,6 @@
 {
-  "versao": "1.15.0",
-  "notas": "Busca qualquer informacao na internet e responde falando; ouve melhor o Bravus e nao perde o que voce fala logo depois.",
+  "versao": "2.0.0",
+  "notas": "Conhecimento proprio: centenas de assuntos, aprende o que voce ensina, le seus PDFs, clima/dolar/noticias/Wikipedia sem IA, memoria na nuvem e cerebro de IA proprio (opcional).",
   "arquivos": [
     "INICIAR.bat",
     "INSTALAR.bat",
@@ -9,6 +9,11 @@
     "assets/armR.png",
     "assets/body.png",
     "assets/head.png",
+    "conhecimento.py",
+    "repertorio/bravus.json",
+    "repertorio/conversa.json",
+    "repertorio/rotina.json",
+    "repertorio/trafego.json",
     "requirements.txt",
     "robo_bravus.ico",
     "robo_bravus.pyw"

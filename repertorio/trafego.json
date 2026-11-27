@@ -1,0 +1,1043 @@
+[
+{
+"p": [
+"o que e trafego pago",
+"me explica trafego pago",
+"significado de trafego pago",
+"o que significa trafego pago",
+"trafego pago o que e",
+"sabe o que e trafego pago",
+"trafego pago",
+"explica trafego pago"
+],
+"r": [
+"Tráfego pago é quando você paga plataformas como Instagram, Facebook e Google pra mostrar seus anúncios pras pessoas certas. Em vez de esperar o cliente te achar, você vai até ele."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e trafego organico",
+"me explica trafego organico",
+"significado de trafego organico",
+"o que significa trafego organico",
+"trafego organico o que e",
+"sabe o que e trafego organico",
+"trafego organico",
+"diferenca entre organico e pago"
+],
+"r": [
+"Tráfego orgânico é o público que chega sem anúncio: post, indicação, busca no Google. O pago acelera, o orgânico constrói autoridade. O ideal é usar os dois."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e cpm",
+"me explica cpm",
+"significado de cpm",
+"o que significa cpm",
+"cpm o que e",
+"sabe o que e cpm",
+"cpm",
+"custo por mil"
+],
+"r": [
+"CPM é o custo por mil impressões: quanto você paga pra seu anúncio aparecer mil vezes. CPM alto pode ser público pequeno, concorrência ou criativo fraco."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e cpc",
+"me explica cpc",
+"significado de cpc",
+"o que significa cpc",
+"cpc o que e",
+"sabe o que e cpc",
+"cpc",
+"custo por clique"
+],
+"r": [
+"CPC é o custo por clique: quanto, em média, você paga cada vez que alguém clica no anúncio."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e ctr",
+"me explica ctr",
+"significado de ctr",
+"o que significa ctr",
+"ctr o que e",
+"sabe o que e ctr",
+"ctr",
+"taxa de clique",
+"taxa de cliques"
+],
+"r": [
+"CTR é a taxa de cliques: de cada cem pessoas que viram o anúncio, quantas clicaram. No Meta Ads, acima de 1% costuma ser bom; abaixo disso, o criativo pode estar fraco."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e roas",
+"me explica roas",
+"significado de roas",
+"o que significa roas",
+"roas o que e",
+"sabe o que e roas",
+"roas",
+"retorno sobre investimento em anuncio"
+],
+"r": [
+"ROAS é o retorno sobre o investimento em anúncios: quanto voltou em vendas pra cada real investido. ROAS 4 quer dizer quatro reais de venda pra cada real em anúncio."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e roi",
+"me explica roi",
+"significado de roi",
+"o que significa roi",
+"roi o que e",
+"sabe o que e roi",
+"roi",
+"retorno sobre investimento"
+],
+"r": [
+"ROI é o retorno sobre o investimento, já tirando os custos. Diferente do ROAS, ele mostra o lucro de verdade."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e cpa",
+"me explica cpa",
+"significado de cpa",
+"o que significa cpa",
+"cpa o que e",
+"sabe o que e cpa",
+"cpa",
+"custo por aquisicao",
+"custo por venda",
+"custo por resultado"
+],
+"r": [
+"CPA é o custo por aquisição: quanto custou, em anúncio, cada venda ou cada cliente. É um dos números mais importantes pra saber se a campanha dá lucro."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e cpl",
+"me explica cpl",
+"significado de cpl",
+"o que significa cpl",
+"cpl o que e",
+"sabe o que e cpl",
+"cpl",
+"custo por lead"
+],
+"r": [
+"CPL é o custo por lead: quanto você pagou por cada contato interessado, como um cadastro ou uma conversa no WhatsApp."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e lead",
+"me explica lead",
+"significado de lead",
+"o que significa lead",
+"lead o que e",
+"sabe o que e lead",
+"lead"
+],
+"r": [
+"Lead é um contato interessado: alguém que deixou nome, telefone ou chamou no WhatsApp. Ainda não é cliente, mas já levantou a mão."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e frequencia",
+"me explica frequencia",
+"significado de frequencia",
+"o que significa frequencia",
+"frequencia o que e",
+"sabe o que e frequencia",
+"frequencia do anuncio",
+"frequencia alta"
+],
+"r": [
+"Frequência é quantas vezes, em média, a mesma pessoa viu seu anúncio. Se passar de três ou quatro em pouco tempo, o público cansa e o custo sobe. Hora de trocar o criativo."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e alcance",
+"me explica alcance",
+"significado de alcance",
+"o que significa alcance",
+"alcance o que e",
+"sabe o que e alcance",
+"alcance",
+"diferenca entre alcance e impressoes",
+"impressoes"
+],
+"r": [
+"Alcance é quantas pessoas diferentes viram o anúncio. Impressões é quantas vezes ele apareceu no total, contando repetições."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e pixel",
+"me explica pixel",
+"significado de pixel",
+"o que significa pixel",
+"pixel o que e",
+"sabe o que e pixel",
+"pixel do facebook",
+"pixel da meta",
+"pra que serve o pixel"
+],
+"r": [
+"O pixel é um código instalado no site que conta pra Meta o que as pessoas fazem lá: visitas, cadastros, compras. Com ele a plataforma aprende quem compra e acha mais gente parecida."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e api de conversoes",
+"me explica api de conversoes",
+"significado de api de conversoes",
+"o que significa api de conversoes",
+"api de conversoes o que e",
+"sabe o que e api de conversoes",
+"api de conversoes",
+"capi"
+],
+"r": [
+"A API de Conversões manda os eventos direto do servidor pra Meta, sem depender do navegador. Ela ajuda a não perder dados por bloqueadores e mudanças de privacidade."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e publico frio",
+"me explica publico frio",
+"significado de publico frio",
+"o que significa publico frio",
+"publico frio o que e",
+"sabe o que e publico frio",
+"publico frio"
+],
+"r": [
+"Público frio é quem nunca ouviu falar da sua marca. Pra ele, o anúncio precisa chamar atenção e explicar rápido o que você resolve."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e publico quente",
+"me explica publico quente",
+"significado de publico quente",
+"o que significa publico quente",
+"publico quente o que e",
+"sabe o que e publico quente",
+"publico quente",
+"publico morno"
+],
+"r": [
+"Público quente é quem já interagiu com você: visitou o site, mandou mensagem, viu seus vídeos. É mais barato de converter. Morno é quem conhece um pouco, mas ainda não agiu."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e remarketing",
+"me explica remarketing",
+"significado de remarketing",
+"o que significa remarketing",
+"remarketing o que e",
+"sabe o que e remarketing",
+"remarketing",
+"retargeting",
+"o que e retargeting",
+"me explica retargeting",
+"significado de retargeting",
+"o que significa retargeting",
+"retargeting o que e",
+"sabe o que e retargeting"
+],
+"r": [
+"Remarketing é anunciar de novo pra quem já teve contato com você, como quem visitou o site e não comprou. Costuma ter o melhor custo por venda."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e lookalike",
+"me explica lookalike",
+"significado de lookalike",
+"o que significa lookalike",
+"lookalike o que e",
+"sabe o que e lookalike",
+"publico semelhante",
+"lookalike",
+"publico parecido"
+],
+"r": [
+"Público semelhante, ou lookalike, é quando a Meta procura pessoas parecidas com uma lista sua, como seus clientes ou compradores. É ótimo pra escalar."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e publico personalizado",
+"me explica publico personalizado",
+"significado de publico personalizado",
+"o que significa publico personalizado",
+"publico personalizado o que e",
+"sabe o que e publico personalizado",
+"publico personalizado"
+],
+"r": [
+"Público personalizado é montado com dados seus: visitantes do site, quem interagiu no Instagram, quem assistiu vídeos ou uma lista de clientes."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e publico aberto",
+"me explica publico aberto",
+"significado de publico aberto",
+"o que significa publico aberto",
+"publico aberto o que e",
+"sabe o que e publico aberto",
+"publico aberto",
+"campanha sem segmentacao",
+"segmentacao aberta"
+],
+"r": [
+"Público aberto é deixar a segmentação bem ampla e confiar no algoritmo pra achar os compradores. Funciona bem quando o pixel já tem dados e o criativo é bom."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e criativo",
+"me explica criativo",
+"significado de criativo",
+"o que significa criativo",
+"criativo o que e",
+"sabe o que e criativo",
+"criativo",
+"o que e um criativo de anuncio",
+"me explica criativo de anuncio",
+"significado de criativo de anuncio",
+"o que significa criativo de anuncio",
+"criativo de anuncio o que e",
+"sabe o que e criativo de anuncio"
+],
+"r": [
+"Criativo é a peça do anúncio: a imagem, o vídeo e o texto. Hoje ele é o que mais influencia o resultado, mais até que a segmentação."
+],
+"a": "present"
+},
+{
+"p": [
+"como fazer um bom criativo",
+"me ensina como fazer um bom criativo",
+"qual a melhor forma de fazer um bom criativo",
+"dica para fazer um bom criativo",
+"dica de criativo",
+"criativo bom",
+"como melhorar o criativo",
+"me ensina como melhorar o criativo",
+"qual a melhor forma de melhorar o criativo",
+"dica para melhorar o criativo",
+"criativo que vende"
+],
+"r": [
+"Criativo bom prende nos três primeiros segundos, mostra o problema do cliente, apresenta a solução e termina com uma chamada clara pra ação.",
+"Testa vídeo de pessoa falando, antes e depois e depoimentos. Rosto humano e legenda grande costumam performar bem.",
+"Faça pelo menos três criativos diferentes por campanha e deixe a plataforma mostrar qual vende mais."
+],
+"a": "think"
+},
+{
+"p": [
+"o que e copy",
+"me explica copy",
+"significado de copy",
+"o que significa copy",
+"copy o que e",
+"sabe o que e copy",
+"copy",
+"o que e copywriting",
+"me explica copywriting",
+"significado de copywriting",
+"o que significa copywriting",
+"copywriting o que e",
+"sabe o que e copywriting",
+"como escrever uma copy",
+"me ensina como escrever uma copy",
+"qual a melhor forma de escrever uma copy",
+"dica para escrever uma copy"
+],
+"r": [
+"Copy é o texto que vende. Uma boa copy fala da dor do cliente, mostra o benefício, prova que funciona e diz exatamente o que fazer em seguida."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e cta",
+"me explica cta",
+"significado de cta",
+"o que significa cta",
+"cta o que e",
+"sabe o que e cta",
+"cta",
+"chamada para acao"
+],
+"r": [
+"CTA é a chamada pra ação: o que você quer que a pessoa faça. Clique em saiba mais, chama no WhatsApp, compre agora."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e landing page",
+"me explica landing page",
+"significado de landing page",
+"o que significa landing page",
+"landing page o que e",
+"sabe o que e landing page",
+"landing page",
+"pagina de captura",
+"pagina de vendas"
+],
+"r": [
+"Landing page é uma página com um objetivo só: capturar contato ou vender. Sem menu, sem distração, com uma oferta e um botão."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e funil de vendas",
+"me explica funil de vendas",
+"significado de funil de vendas",
+"o que significa funil de vendas",
+"funil de vendas o que e",
+"sabe o que e funil de vendas",
+"funil de vendas",
+"funil",
+"topo meio e fundo de funil"
+],
+"r": [
+"Funil de vendas é o caminho do cliente: topo, quando ele descobre você; meio, quando considera; fundo, quando decide comprar. Cada etapa pede um tipo de anúncio."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e conversao",
+"me explica conversao",
+"significado de conversao",
+"o que significa conversao",
+"conversao o que e",
+"sabe o que e conversao",
+"conversao",
+"taxa de conversao"
+],
+"r": [
+"Conversão é quando a pessoa faz o que você queria: comprou, se cadastrou ou mandou mensagem. Taxa de conversão é a porcentagem de visitantes que fizeram isso."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e teste ab",
+"me explica teste ab",
+"significado de teste ab",
+"o que significa teste ab",
+"teste ab o que e",
+"sabe o que e teste ab",
+"teste ab",
+"teste a b"
+],
+"r": [
+"Teste A B é comparar duas versões mudando uma coisa só, como o título ou a imagem, pra descobrir qual funciona melhor."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e gerenciador de anuncios",
+"me explica gerenciador de anuncios",
+"significado de gerenciador de anuncios",
+"o que significa gerenciador de anuncios",
+"gerenciador de anuncios o que e",
+"sabe o que e gerenciador de anuncios",
+"gerenciador de anuncios",
+"meta ads",
+"o que e meta ads",
+"me explica meta ads",
+"significado de meta ads",
+"o que significa meta ads",
+"meta ads o que e",
+"sabe o que e meta ads",
+"ads manager"
+],
+"r": [
+"O Gerenciador de Anúncios é a ferramenta da Meta pra criar e acompanhar anúncios no Facebook, Instagram, WhatsApp e Messenger. É bem mais completo que o botão impulsionar."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e business manager",
+"me explica business manager",
+"significado de business manager",
+"o que significa business manager",
+"business manager o que e",
+"sabe o que e business manager",
+"business manager",
+"gerenciador de negocios",
+"portfolio empresarial",
+"bm"
+],
+"r": [
+"O Business Manager, hoje chamado de portfólio empresarial, organiza páginas, contas de anúncio, pixels e acessos das pessoas num lugar só."
+],
+"a": "present"
+},
+{
+"p": [
+"impulsionar ou gerenciador",
+"impulsionar post vale a pena",
+"diferenca entre impulsionar e anunciar",
+"impulsionar"
+],
+"r": [
+"Impulsionar é rápido, mas limitado. No Gerenciador você escolhe objetivo, público, posicionamento e testa criativos. Pra vender de verdade, Gerenciador sempre."
+],
+"a": "think"
+},
+{
+"p": [
+"qual objetivo de campanha usar",
+"qual objetivo escolher",
+"objetivos de campanha",
+"qual objetivo para vender"
+],
+"r": [
+"Quer vender online, usa Vendas com o pixel configurado. Quer conversa no WhatsApp, usa Engajamento ou Vendas com destino em mensagem. Quer cadastro, Leads. Reconhecimento é só pra ser visto."
+],
+"a": "think"
+},
+{
+"p": [
+"campanha de mensagem",
+"anuncio para whatsapp",
+"como anunciar no whatsapp",
+"me ensina como anunciar no whatsapp",
+"qual a melhor forma de anunciar no whatsapp",
+"dica para anunciar no whatsapp",
+"campanha de whatsapp",
+"anuncio de mensagem"
+],
+"r": [
+"Campanha de mensagem leva a pessoa direto pro WhatsApp. É ótima pra negócio local. O segredo é responder rápido: lead que espera esfria."
+],
+"a": "think"
+},
+{
+"p": [
+"quanto investir em anuncio",
+"quanto investir no trafego",
+"qual orcamento minimo",
+"quanto colocar de verba",
+"orcamento de anuncio"
+],
+"r": [
+"Pra começar, uns 20 a 30 reais por dia já dá pra testar no Meta Ads. O importante é ter verba pra campanha sair da fase de aprendizado e depois escalar o que funcionar.",
+"Comece pequeno, uns 600 a 900 reais no mês, meça o custo por resultado e aumente o que dá lucro."
+],
+"a": "think"
+},
+{
+"p": [
+"o que e fase de aprendizado",
+"me explica fase de aprendizado",
+"significado de fase de aprendizado",
+"o que significa fase de aprendizado",
+"fase de aprendizado o que e",
+"sabe o que e fase de aprendizado",
+"fase de aprendizado",
+"aprendizado limitado"
+],
+"r": [
+"Fase de aprendizado é quando a Meta ainda está descobrindo pra quem mostrar o anúncio. Ela precisa de umas 50 conversões por semana pra sair. Evita mexer muito nesse período."
+],
+"a": "present"
+},
+{
+"p": [
+"como escalar campanha",
+"me ensina como escalar campanha",
+"qual a melhor forma de escalar campanha",
+"dica para escalar campanha",
+"escalar campanha",
+"como aumentar o orcamento",
+"me ensina como aumentar o orcamento",
+"qual a melhor forma de aumentar o orcamento",
+"dica para aumentar o orcamento",
+"escala vertical",
+"escala horizontal"
+],
+"r": [
+"Escala vertical é aumentar o orçamento aos poucos, uns 20% a cada dois ou três dias. Escala horizontal é duplicar o que funciona pra novos públicos ou novos criativos."
+],
+"a": "think"
+},
+{
+"p": [
+"anuncio reprovado",
+"anuncio rejeitado",
+"conta bloqueada",
+"conta de anuncio bloqueada",
+"conta restrita"
+],
+"r": [
+"Anúncio reprovado: revisa o texto e a imagem, evita promessas exageradas e termos sensíveis, e pede revisão. Conta bloqueada: confere a verificação de identidade e pede análise na Central de Qualidade da Conta."
+],
+"a": "scratch"
+},
+{
+"p": [
+"campanha nao converte",
+"anuncio nao vende",
+"campanha ruim",
+"por que minha campanha nao vende",
+"nao estou vendendo"
+],
+"r": [
+"Quando não vende, olha em ordem: o CTR, pra ver se o criativo chama atenção; a página ou o atendimento, pra ver se convence; e a oferta, se é boa de verdade. O problema quase sempre está num desses três.",
+"Confere se o pixel está marcando as vendas, se o público não está pequeno demais e se o atendimento responde rápido. Depois testa novos criativos."
+],
+"a": "think"
+},
+{
+"p": [
+"custo por resultado alto",
+"cpa alto",
+"custo alto",
+"lead caro",
+"custo por lead alto"
+],
+"r": [
+"Custo alto geralmente é criativo cansado, público pequeno ou oferta fraca. Troca o criativo primeiro: é o teste mais rápido e o que mais muda o resultado."
+],
+"a": "think"
+},
+{
+"p": [
+"o que e google ads",
+"me explica google ads",
+"significado de google ads",
+"o que significa google ads",
+"google ads o que e",
+"sabe o que e google ads",
+"google ads",
+"anuncio no google"
+],
+"r": [
+"Google Ads coloca seu anúncio quando a pessoa pesquisa no Google ou no YouTube. É ótimo pra quem já está procurando o que você vende."
+],
+"a": "present"
+},
+{
+"p": [
+"meta ads ou google ads",
+"qual melhor meta ou google",
+"facebook ou google"
+],
+"r": [
+"Meta Ads gera desejo em quem ainda não está procurando. Google Ads pega quem já está procurando. Pra negócio local e produto visual, Meta costuma começar melhor."
+],
+"a": "think"
+},
+{
+"p": [
+"o que e palavra chave",
+"me explica palavra chave",
+"significado de palavra chave",
+"o que significa palavra chave",
+"palavra chave o que e",
+"sabe o que e palavra chave",
+"palavra chave",
+"palavras chave"
+],
+"r": [
+"Palavra-chave é o termo que a pessoa pesquisa no Google. No Google Ads você escolhe quais palavras ativam seu anúncio."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e seo",
+"me explica seo",
+"significado de seo",
+"o que significa seo",
+"seo o que e",
+"sabe o que e seo",
+"seo"
+],
+"r": [
+"SEO é otimizar o site pra aparecer no Google sem pagar: conteúdo bom, site rápido e palavras certas. É lento, mas o resultado dura."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e marketing digital",
+"me explica marketing digital",
+"significado de marketing digital",
+"o que significa marketing digital",
+"marketing digital o que e",
+"sabe o que e marketing digital",
+"marketing digital"
+],
+"r": [
+"Marketing digital é usar a internet pra atrair, convencer e vender: redes sociais, anúncios, sites, e-mail, WhatsApp e conteúdo."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e branding",
+"me explica branding",
+"significado de branding",
+"o que significa branding",
+"branding o que e",
+"sabe o que e branding",
+"branding"
+],
+"r": [
+"Branding é construir como as pessoas enxergam e lembram da sua marca: nome, visual, tom de voz e experiência."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e persona",
+"me explica persona",
+"significado de persona",
+"o que significa persona",
+"persona o que e",
+"sabe o que e persona",
+"persona",
+"publico alvo",
+"o que e publico alvo",
+"me explica publico alvo",
+"significado de publico alvo",
+"o que significa publico alvo",
+"publico alvo o que e",
+"sabe o que e publico alvo"
+],
+"r": [
+"Persona é o retrato do cliente ideal: idade, rotina, dores e desejos. Quanto melhor você conhece a persona, melhor fica o anúncio."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e ticket medio",
+"me explica ticket medio",
+"significado de ticket medio",
+"o que significa ticket medio",
+"ticket medio o que e",
+"sabe o que e ticket medio",
+"ticket medio"
+],
+"r": [
+"Ticket médio é quanto, em média, cada cliente gasta por compra. É o faturamento dividido pelo número de vendas."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e ltv",
+"me explica ltv",
+"significado de ltv",
+"o que significa ltv",
+"ltv o que e",
+"sabe o que e ltv",
+"ltv",
+"valor do tempo de vida do cliente"
+],
+"r": [
+"LTV é quanto um cliente deixa com você durante todo o tempo de relacionamento. Se o LTV é alto, dá pra pagar mais caro pra conquistar o cliente."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e cac",
+"me explica cac",
+"significado de cac",
+"o que significa cac",
+"cac o que e",
+"sabe o que e cac",
+"cac",
+"custo de aquisicao de cliente"
+],
+"r": [
+"CAC é quanto custa conquistar um cliente, somando anúncio, ferramentas e esforço de venda. O ideal é que o LTV seja pelo menos três vezes o CAC."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e utm",
+"me explica utm",
+"significado de utm",
+"o que significa utm",
+"utm o que e",
+"sabe o que e utm",
+"utm",
+"parametro utm"
+],
+"r": [
+"UTM é uma etiqueta no link que mostra de onde a visita veio: qual campanha, qual anúncio. Ajuda a medir certinho no Google Analytics."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e kiwify",
+"me explica kiwify",
+"significado de kiwify",
+"o que significa kiwify",
+"kiwify o que e",
+"sabe o que e kiwify",
+"kiwify",
+"hotmart",
+"plataforma de infoproduto"
+],
+"r": [
+"Kiwify é uma plataforma pra vender produtos digitais, como e-books e cursos. Ela cuida do pagamento e da entrega. É onde ficam os e-books da Bravus Academy."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e infoproduto",
+"me explica infoproduto",
+"significado de infoproduto",
+"o que significa infoproduto",
+"infoproduto o que e",
+"sabe o que e infoproduto",
+"infoproduto",
+"produto digital"
+],
+"r": [
+"Infoproduto é conhecimento empacotado pra vender: e-book, curso, mentoria, aula gravada."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e engajamento",
+"me explica engajamento",
+"significado de engajamento",
+"o que significa engajamento",
+"engajamento o que e",
+"sabe o que e engajamento",
+"engajamento",
+"como aumentar o engajamento",
+"me ensina como aumentar o engajamento",
+"qual a melhor forma de aumentar o engajamento",
+"dica para aumentar o engajamento",
+"taxa de engajamento"
+],
+"r": [
+"Engajamento é a interação com o conteúdo: curtidas, comentários, compartilhamentos e salvamentos. Pra aumentar, faz perguntas, conteúdo útil e responde todo comentário."
+],
+"a": "think"
+},
+{
+"p": [
+"o que e reels",
+"me explica reels",
+"significado de reels",
+"o que significa reels",
+"reels o que e",
+"sabe o que e reels",
+"reels vale a pena",
+"reels"
+],
+"r": [
+"Reels são os vídeos curtos do Instagram. Hoje é o formato que mais alcança gente nova. Gancho forte nos primeiros segundos e legenda ajudam muito."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e gancho",
+"me explica gancho",
+"significado de gancho",
+"o que significa gancho",
+"gancho o que e",
+"sabe o que e gancho",
+"gancho do video",
+"hook"
+],
+"r": [
+"Gancho é a primeira frase ou imagem do vídeo, feita pra prender a atenção nos três primeiros segundos. Sem gancho, a pessoa passa o dedo."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e automacao",
+"me explica automacao",
+"significado de automacao",
+"o que significa automacao",
+"automacao o que e",
+"sabe o que e automacao",
+"automacao de marketing",
+"automacao de whatsapp",
+"chatbot"
+],
+"r": [
+"Automação é deixar tarefas repetitivas rodando sozinhas: responder mensagens, enviar lembretes, nutrir leads. Economiza tempo e não deixa cliente sem resposta."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e crm",
+"me explica crm",
+"significado de crm",
+"o que significa crm",
+"crm o que e",
+"sabe o que e crm",
+"crm",
+"pra que serve um crm"
+],
+"r": [
+"CRM é um sistema pra organizar contatos e vendas: em que etapa cada cliente está, quando fazer o próximo contato e quanto você tem pra fechar."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e copy aida",
+"me explica copy aida",
+"significado de copy aida",
+"o que significa copy aida",
+"copy aida o que e",
+"sabe o que e copy aida",
+"aida",
+"metodo aida"
+],
+"r": [
+"AIDA é um modelo de copy: Atenção, Interesse, Desejo e Ação. Primeiro prende, depois desperta curiosidade, cria vontade e manda agir."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e prova social",
+"me explica prova social",
+"significado de prova social",
+"o que significa prova social",
+"prova social o que e",
+"sabe o que e prova social"
+],
+"r": [
+"Prova social é mostrar que outras pessoas já confiaram e aprovaram: depoimentos, números de clientes, avaliações. Reduz o medo de comprar."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e gatilho mental",
+"me explica gatilho mental",
+"significado de gatilho mental",
+"o que significa gatilho mental",
+"gatilho mental o que e",
+"sabe o que e gatilho mental",
+"gatilhos mentais",
+"gatilho de escassez",
+"gatilho de urgencia"
+],
+"r": [
+"Gatilhos mentais são atalhos de decisão, como escassez, urgência, autoridade e prova social. Funcionam, mas use com verdade: promessa falsa queima a marca."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e nicho",
+"me explica nicho",
+"significado de nicho",
+"o que significa nicho",
+"nicho o que e",
+"sabe o que e nicho",
+"escolher nicho",
+"como escolher um nicho",
+"me ensina como escolher um nicho",
+"qual a melhor forma de escolher um nicho",
+"dica para escolher um nicho",
+"nichar"
+],
+"r": [
+"Nicho é um tipo específico de cliente que você atende muito bem, como clínicas ou pet shops. Nichar dá autoridade, facilita o anúncio e acelera os resultados."
+],
+"a": "think"
+},
+{
+"p": [
+"o que e onboarding",
+"me explica onboarding",
+"significado de onboarding",
+"o que significa onboarding",
+"onboarding o que e",
+"sabe o que e onboarding",
+"onboarding de cliente",
+"como fazer onboarding",
+"me ensina como fazer onboarding",
+"qual a melhor forma de fazer onboarding",
+"dica para fazer onboarding"
+],
+"r": [
+"Onboarding é a entrada do cliente: coletar acessos, entender metas, alinhar expectativas e prazos. Um bom onboarding evita 80% dos problemas depois."
+],
+"a": "present"
+},
+{
+"p": [
+"o que e briefing",
+"me explica briefing",
+"significado de briefing",
+"o que significa briefing",
+"briefing o que e",
+"sabe o que e briefing",
+"briefing"
+],
+"r": [
+"Briefing é o conjunto de informações que o cliente passa antes do trabalho: objetivo, público, diferenciais, concorrentes e orçamento."
+],
+"a": "present"
+}
+]
