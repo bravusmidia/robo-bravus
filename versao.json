@@ -1,6 +1,6 @@
 {
-  "versao": "2.2.0",
-  "notas": "IA em cadeia: Gemini -> Groq (gratis) -> ChatGPT -> Claude. Se uma bater o limite, a proxima responde na hora.",
+  "versao": "2.2.1",
+  "notas": "IA em cadeia Gemini -> Groq -> ChatGPT, e aviso quando a chave colada vem cortada.",
   "arquivos": [
     "INICIAR.bat",
     "INSTALAR.bat",

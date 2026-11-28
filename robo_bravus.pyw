@@ -12,7 +12,7 @@ import sys, os, re, json, math, time, random, threading, tempfile, datetime
 import logging, unicodedata, webbrowser, subprocess, glob, socket, collections
 from array import array
 
-VERSAO = "2.2.0"
+VERSAO = "2.2.1"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 LOG_PATH = os.path.join(APP_DIR, "robo_bravus.log")
@@ -3517,6 +3517,10 @@ class RobotWindow(QWidget):
                 c[x] = ""
             save_config(c)
             self.say(f"Chaves de IA removidas, {self.nome}. Continuo respondendo com meu conhecimento próprio.")
+            return
+        if len(k) < 30 or " " in k:
+            self.say(f"Essa chave veio cortada, {self.nome}. Uma chave de IA tem mais de 30 letras. "
+                     f"Copia ela inteira de novo e cola aqui.", "scratch")
             return
         if k.startswith("gsk_"):
             campo, nome_ia = "ia_chave_groq", "do Groq"
