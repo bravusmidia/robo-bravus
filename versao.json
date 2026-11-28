@@ -1,6 +1,6 @@
 {
-  "versao": "2.0.0",
-  "notas": "Conhecimento proprio: centenas de assuntos, aprende o que voce ensina, le seus PDFs, clima/dolar/noticias/Wikipedia sem IA, memoria na nuvem e cerebro de IA proprio (opcional).",
+  "versao": "2.0.1",
+  "notas": "Correcao: as janelas de digitar (memoria na nuvem, IA, escrever) agora abrem sempre na frente do robo, sem travar o clique.",
   "arquivos": [
     "INICIAR.bat",
     "INSTALAR.bat",

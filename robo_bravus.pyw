@@ -12,7 +12,7 @@ import sys, os, re, json, math, time, random, threading, tempfile, datetime
 import logging, unicodedata, webbrowser, subprocess, glob, socket, collections
 from array import array
 
-VERSAO = "2.0.0"
+VERSAO = "2.0.1"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 LOG_PATH = os.path.join(APP_DIR, "robo_bravus.log")
@@ -34,6 +34,29 @@ from PySide6.QtGui import (QPainter, QColor, QPen, QBrush, QRadialGradient, QLin
                            QPainterPath, QFont, QFontMetrics, QFontMetricsF, QCursor, QIcon,
                            QPixmap, QImage, QAction, QGuiApplication)
 from PySide6.QtWidgets import QApplication, QWidget, QMenu, QSystemTrayIcon, QInputDialog
+
+def pedir_texto(parent, titulo, texto, text=""):
+    """Caixa de texto que sempre abre NA FRENTE do robo (ele fica por cima de tudo)."""
+    dlg = QInputDialog(None)
+    dlg.setWindowFlags(Qt.Dialog | Qt.WindowStaysOnTopHint | Qt.WindowTitleHint | Qt.WindowCloseButtonHint)
+    dlg.setWindowModality(Qt.ApplicationModal)
+    dlg.setWindowTitle(titulo)
+    dlg.setLabelText(texto)
+    dlg.setTextValue(text or "")
+    dlg.setOkButtonText("OK")
+    dlg.setCancelButtonText("Cancelar")
+    dlg.resize(560, dlg.sizeHint().height())
+    try:
+        tela = QApplication.primaryScreen().availableGeometry()
+        dlg.move(tela.center() - dlg.rect().center())
+    except Exception:
+        pass
+    dlg.show(); dlg.raise_(); dlg.activateWindow()
+    ok = dlg.exec() == QInputDialog.Accepted
+    txt = dlg.textValue()
+    dlg.deleteLater()
+    return txt, ok
+
 
 try:
     from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
@@ -3287,7 +3310,7 @@ class RobotWindow(QWidget):
         self.say(text, "talk" if len(text) > 80 else "present")
 
     def type_message(self):
-        txt, ok = QInputDialog.getText(self, f"Robô {self.cfg['nome_robo']}",
+        txt, ok = pedir_texto(self, f"Robô {self.cfg['nome_robo']}",
                                        f"Escreva para o {self.cfg['nome_robo']}:")
         if ok and txt.strip():
             self.handle_text(txt.strip())
@@ -3398,7 +3421,7 @@ class RobotWindow(QWidget):
         add("❌  Sair", self.quit_app)
 
     def config_ai(self):
-        txt, ok = QInputDialog.getText(
+        txt, ok = pedir_texto(
             self, "Robô Bravus - Inteligência Artificial",
             "Cole aqui a sua chave de IA:\n\n"
             "• Gemini (grátis): crie em aistudio.google.com/apikey  (começa com AIza...)\n"
@@ -3462,7 +3485,7 @@ class RobotWindow(QWidget):
                  f"Memória na nuvem {nuvem}, cérebro de IA {cerebro}. E ainda pesquiso clima, dólar, notícias e Wikipédia.", "present")
 
     def config_nuvem(self):
-        txt, ok = QInputDialog.getText(
+        txt, ok = pedir_texto(
             self, "Robô Bravus - Memória na nuvem",
             "Cole aqui o código da memória na nuvem (o Claude te passa).\n"
             "Com ele, o que você me ensina e os PDFs ficam guardados no Supabase\n"
@@ -3489,7 +3512,7 @@ class RobotWindow(QWidget):
         threading.Thread(target=run, daemon=True).start()
 
     def config_cerebro(self):
-        url, ok = QInputDialog.getText(
+        url, ok = pedir_texto(
             self, "Robô Bravus - Cérebro próprio",
             "Endereço do seu servidor de IA (formato OpenAI). Exemplos:\n"
             "• Hugging Face:  https://SEU-USUARIO-bravus-cerebro.hf.space/v1\n"
@@ -3499,13 +3522,13 @@ class RobotWindow(QWidget):
             return
         self.cfg["cerebro_url"] = url.strip()
         if url.strip():
-            chave, ok2 = QInputDialog.getText(self, "Robô Bravus - Cérebro próprio",
+            chave, ok2 = pedir_texto(self, "Robô Bravus - Cérebro próprio",
                                               "Senha do servidor (a mesma que você colocou no Hugging Face).\n"
                                               "No Ollama pode deixar em branco.", text=self.cfg.get("cerebro_chave", ""))
             if ok2:
                 self.cfg["cerebro_chave"] = chave.strip()
             if "11434" in url:
-                modelo, ok3 = QInputDialog.getText(self, "Robô Bravus - Cérebro próprio",
+                modelo, ok3 = pedir_texto(self, "Robô Bravus - Cérebro próprio",
                                                    "Nome do modelo no Ollama (ex.: qwen2.5:1.5b):",
                                                    text=self.cfg.get("cerebro_modelo") or "qwen2.5:1.5b")
                 if ok3:
