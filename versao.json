@@ -1,6 +1,6 @@
 {
-  "versao": "2.1.0",
-  "notas": "ChatGPT no lugar do Gemini (cole a chave sk- em Configurar IA) e janelas de digitar sempre na frente do robo.",
+  "versao": "2.2.0",
+  "notas": "IA em cadeia: Gemini -> Groq (gratis) -> ChatGPT -> Claude. Se uma bater o limite, a proxima responde na hora.",
   "arquivos": [
     "INICIAR.bat",
     "INSTALAR.bat",

@@ -12,7 +12,7 @@ import sys, os, re, json, math, time, random, threading, tempfile, datetime
 import logging, unicodedata, webbrowser, subprocess, glob, socket, collections
 from array import array
 
-VERSAO = "2.1.0"
+VERSAO = "2.2.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 LOG_PATH = os.path.join(APP_DIR, "robo_bravus.log")
@@ -91,6 +91,10 @@ DEFAULTS = {
     "ia_modelo": "claude-haiku-5-5",
     "ia_chave_gemini": "",
     "ia_modelo_gemini": "gemini-flash-lite-latest",
+    "ia_chave_groq": "",      # Groq gratis (reserva do Gemini) - console.groq.com/keys
+    "ia_modelo_groq": "llama-3.3-70b-versatile",
+    "ia_chave_openai": "",    # ChatGPT pela API (pago, reserva final) - platform.openai.com/api-keys
+    "ia_modelo_openai": "gpt-4o-mini",
     "bravus_voice_url": "",   # API do BRAVUS VOICE (ex.: http://127.0.0.1:8765) - voz original
     "atualizacao_automatica": True,
     "url_atualizacao": "https://raw.githubusercontent.com/bravusmidia/robo-bravus/main/",
@@ -117,6 +121,9 @@ def load_config():
         pass
     except Exception as e:
         log.warning("config invalida: %s", e)
+    if "openai.com" in (cfg.get("cerebro_url") or "") and cfg.get("cerebro_chave"):
+        cfg["ia_chave_openai"] = cfg["cerebro_chave"]
+        cfg["cerebro_url"] = ""; cfg["cerebro_chave"] = ""; cfg["cerebro_modelo"] = ""
     load_config.cache = cfg
     return cfg
 
@@ -737,14 +744,27 @@ class AIWorker(QObject):
         self.history = []   # [(pergunta, resposta)]
         self.req = 0
 
+    NOMES = {"cerebro": "meu cérebro na nuvem", "gemini": "o Gemini", "groq": "o Groq",
+             "openai": "o ChatGPT", "anthropic": "o Claude"}
+
+    def providers(self):
+        """Ordem: cerebro proprio -> Gemini (gratis) -> Groq (gratis) -> ChatGPT (pago) -> Claude (pago).
+        Se um bater o limite ou falhar, o proximo responde na hora."""
+        c = self.cfg
+        lst = []
+        if c.get("cerebro_url", "").strip(): lst.append("cerebro")
+        if c.get("ia_chave_gemini", "").strip(): lst.append("gemini")
+        if c.get("ia_chave_groq", "").strip(): lst.append("groq")
+        if c.get("ia_chave_openai", "").strip(): lst.append("openai")
+        if c.get("ia_chave_anthropic", "").strip(): lst.append("anthropic")
+        return lst
+
     def provider(self):
-        if self.cfg.get("cerebro_url", "").strip():
-            return "cerebro"
-        if self.cfg.get("ia_chave_gemini", "").strip():
-            return "gemini"
-        if self.cfg.get("ia_chave_anthropic", "").strip():
-            return "anthropic"
-        return None
+        ult = getattr(self, "ultimo", None)
+        if ult:
+            return ult
+        lst = self.providers()
+        return lst[0] if lst else None
 
     def available(self):
         return self.provider() is not None
@@ -764,7 +784,7 @@ class AIWorker(QObject):
         return (" Use estas informações dos documentos de " + self.cfg["nome_usuario"] +
                 " se ajudarem a responder (diga de qual documento veio): " + " | ".join(partes))
 
-    def _cerebro(self, text, on_delta, contexto=None):
+    def _cerebro(self, text, on_delta, contexto=None, url=None, chave=None, modelo=None):
         """IA de codigo aberto no SEU servidor (Hugging Face, Oracle) ou no PC (Ollama). Formato OpenAI."""
         nome, robo = self.cfg["nome_usuario"], self.cfg["nome_robo"]
         agr = agora()
@@ -777,13 +797,14 @@ class AIWorker(QObject):
         for q, a in self.history[-6:]:
             msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
         msgs.append({"role": "user", "content": text})
-        url = self.cfg["cerebro_url"].strip().rstrip("/")
+        url = (url or self.cfg["cerebro_url"]).strip().rstrip("/")
         if not url.endswith("/chat/completions"):
             url += "/chat/completions" if url.endswith("/v1") else "/v1/chat/completions"
         hdr = {}
-        if self.cfg.get("cerebro_chave", "").strip():
-            hdr["Authorization"] = "Bearer " + self.cfg["cerebro_chave"].strip()
-        modelo = self.cfg.get("cerebro_modelo") or ("gpt-4o-mini" if "openai.com" in url else "bravus")
+        chave = (chave if chave is not None else self.cfg.get("cerebro_chave", "")).strip()
+        if chave:
+            hdr["Authorization"] = "Bearer " + chave
+        modelo = modelo or self.cfg.get("cerebro_modelo") or "bravus"
         body = {"model": modelo, "messages": msgs, "stream": True,
                 "max_tokens": 220, "temperature": 0.7}
         out = []
@@ -934,11 +955,38 @@ class AIWorker(QObject):
                 out.append(t); on_delta(t)
         return "".join(out).strip()
 
+    def _chamar(self, prov, text, on_delta, contexto):
+        c = self.cfg
+        if prov == "cerebro":
+            return self._cerebro(text, on_delta, contexto)
+        if prov == "gemini":
+            return self._gemini(text, on_delta, contexto)
+        if prov == "groq":
+            return self._cerebro(text, on_delta, contexto, "https://api.groq.com/openai/v1",
+                                 c["ia_chave_groq"], c.get("ia_modelo_groq") or "llama-3.3-70b-versatile")
+        if prov == "openai":
+            return self._cerebro(text, on_delta, contexto, "https://api.openai.com/v1",
+                                 c["ia_chave_openai"], c.get("ia_modelo_openai") or "gpt-4o-mini")
+        return self._anthropic(text, on_delta, contexto)
+
+    def _pausa_apos_erro(self, msg):
+        """Quanto tempo deixar essa IA de lado depois do erro (segundos)."""
+        low = msg.lower()
+        if any(x in low for x in ("per day", "perday", "daily", "insufficient_quota", "billing", "credit")):
+            return 3600
+        if "429" in msg or "quota" in low or "rate" in low:
+            return 60
+        if any(x in low for x in ("401", "403", "api key", "api_key", "invalid")):
+            return 600
+        return 20
+
     def _run(self, rid, text, contexto=None):
         nome = self.cfg["nome_usuario"]
         self._trocou = False
         parcial = []
         t0 = time.monotonic()
+        if not hasattr(self, "descanso"):
+            self.descanso = {}      # ia -> momento em que pode voltar a ser usada
 
         def on_delta(t):
             if not parcial:
@@ -946,51 +994,64 @@ class AIWorker(QObject):
             parcial.append(t)
             self.delta.emit(rid, re.sub(r"[*#_`]", "", t))
         emit = lambda m: self.answered.emit(rid, m)
-        try:
-            prov = self.provider()
-            if prov == "cerebro":
-                out = self._cerebro(text, on_delta, contexto)
-            elif prov == "gemini":
-                out = self._gemini(text, on_delta, contexto)
-            else:
-                out = self._anthropic(text, on_delta, contexto)
-            out = re.sub(r"[*#_`]", "", out).strip()
-            log.info("IA: resposta completa em %.1fs", time.monotonic() - t0)
-            if out:
-                self.history.append((text, out))
-            emit(out or f"Hmm, não consegui pensar numa resposta agora, {nome}.")
-        except Exception as e:
-            log.warning("IA falhou: %s", e)
-            if parcial:     # a resposta ja estava sendo falada: termina com o que chegou
-                emit(re.sub(r"[*#_`]", "", "".join(parcial)).strip())
+
+        todos = self.providers()
+        agora_ = time.monotonic()
+        fila = [p for p in todos if self.descanso.get(p, 0) <= agora_] or todos
+        erros = []
+        for prov in fila:
+            try:
+                out = self._chamar(prov, text, on_delta, contexto)
+                out = re.sub(r"[*#_`]", "", out).strip()
+                log.info("IA (%s): resposta completa em %.1fs", prov, time.monotonic() - t0)
+                self.ultimo = prov
+                self.descanso.pop(prov, None)
+                if out:
+                    self.history.append((text, out))
+                emit(out or f"Hmm, não consegui pensar numa resposta agora, {nome}.")
                 return
-            msg = str(e)
-            if self.provider() == "cerebro" and "openai.com" in self.cfg.get("cerebro_url", ""):
-                low = msg.lower()
-                if "insufficient_quota" in low or "billing" in low:
-                    emit(f"{nome}, acabaram os créditos do ChatGPT. Coloca mais crédito em platform.openai.com que eu volto a conversar.")
-                elif "429" in msg:
-                    emit(f"{nome}, perguntei rápido demais pro ChatGPT. Me pergunta de novo em alguns segundos.")
-                elif "401" in msg or "invalid_api_key" in low:
-                    emit(f"{nome}, o ChatGPT recusou a chave. Confere no menu, em Configurar IA.")
-                else:
-                    motivo = "demorou demais" if "timed out" in low or "timeout" in low else "não respondeu"
-                    emit(f"{nome}, o ChatGPT {motivo}. Tenta de novo?")
-            elif self.provider() == "cerebro":
-                motivo = "demorou demais" if "timed out" in msg.lower() or "timeout" in msg.lower() else "está desligado ou sem internet"
-                emit(f"{nome}, meu cérebro na nuvem {motivo}. Se ele estava dormindo, me pergunta de novo em um minutinho.")
-            elif any(x in msg.lower() for x in ("503", "unavailable", "high demand", "overloaded")):
-                emit(f"{nome}, a inteligência artificial do Google está muito ocupada agora. Me pergunta de novo daqui a pouquinho.")
-            elif "429" in msg or "quota" in msg.lower():
-                emit(f"{nome}, usei todas as perguntas grátis por agora. Daqui a pouco eu volto a responder.")
-            elif any(x in msg.lower() for x in ("api key not valid", "api_key_invalid", "api key expired", "401")):
-                emit(f"{nome}, o Google recusou a chave da inteligência artificial. Confere no menu, em Configurar IA.")
-            elif re.search(r"HTTP (\d+)", msg):
-                cod = re.search(r"HTTP (\d+)", msg).group(1)
-                emit(f"Desculpa, {nome}, a inteligência artificial deu um erro, código {cod}. Tenta de novo?")
-            else:
-                motivo = "demorou demais" if "timed out" in msg.lower() or "timeout" in msg.lower() else "sem conexão com a IA"
-                emit(f"Desculpa, {nome}, não consegui responder agora: {motivo}. Tenta de novo?")
+            except Exception as e:
+                log.warning("IA %s falhou: %s", prov, e)
+                if parcial:     # a resposta ja estava sendo falada: termina com o que chegou
+                    self.ultimo = prov
+                    emit(re.sub(r"[*#_`]", "", "".join(parcial)).strip())
+                    return
+                self.descanso[prov] = time.monotonic() + self._pausa_apos_erro(str(e))
+                erros.append((prov, str(e)))
+                if prov != fila[-1]:
+                    log.info("IA: %s indisponivel, passando para a proxima", prov)
+        if not erros:
+            emit(f"{nome}, nenhuma inteligência artificial está configurada. Cola uma chave em Configurar IA.")
+            return
+        emit(self._msg_erro(erros, nome))
+
+    def _msg_erro(self, erros, nome):
+        if len(erros) > 1:
+            if all(("429" in m or "quota" in m.lower()) for _, m in erros):
+                return (f"{nome}, todas as minhas inteligências artificiais bateram o limite agora. "
+                        f"Daqui a pouco eu volto a conversar.")
+            return f"Desculpa, {nome}, nenhuma das minhas inteligências artificiais respondeu agora. Tenta de novo daqui a pouco?"
+        prov, msg = erros[0]
+        low = msg.lower()
+        quem = self.NOMES.get(prov, "a inteligência artificial")
+        if prov == "cerebro":
+            motivo = "demorou demais" if "timed out" in low or "timeout" in low else "está desligado ou sem internet"
+            return f"{nome}, meu cérebro na nuvem {motivo}. Se ele estava dormindo, me pergunta de novo em um minutinho."
+        if "insufficient_quota" in low or "billing" in low or "credit" in low:
+            return f"{nome}, acabaram os créditos d{quem[0]} {quem[2:]}. Coloca mais crédito que eu volto a conversar."
+        if any(x in low for x in ("503", "unavailable", "high demand", "overloaded")):
+            return f"{nome}, {quem} está muito ocupado agora. Me pergunta de novo daqui a pouquinho."
+        if "429" in msg or "quota" in low:
+            dica = " Cola uma chave do Groq em Configurar IA, que é grátis, e eu quase nunca fico sem resposta." \
+                if prov == "gemini" and not self.cfg.get("ia_chave_groq") else " Daqui a pouco eu volto a responder."
+            return f"{nome}, {quem} bateu o limite de perguntas por agora.{dica}"
+        if any(x in low for x in ("api key not valid", "api_key_invalid", "invalid_api_key", "api key expired", "401")):
+            return f"{nome}, {quem} recusou a chave. Confere no menu, em Configurar IA."
+        m = re.search(r"HTTP (\d+)", msg)
+        if m:
+            return f"Desculpa, {nome}, {quem} deu um erro, código {m.group(1)}. Tenta de novo?"
+        motivo = "demorou demais" if "timed out" in low or "timeout" in low else "sem conexão"
+        return f"Desculpa, {nome}, não consegui responder agora: {motivo}. Tenta de novo?"
 
 
 # ----------------------------------------------------------------------------
@@ -3425,7 +3486,7 @@ class RobotWindow(QWidget):
         add("☁️  Conectar memória na nuvem" + ("  ✓" if self.know.k and self.know.k.nuvem.ativa() else ""),
             self.config_nuvem, menu=kn)
         add("🧠  Cérebro próprio (servidor de IA)" + ("  ✓" if self.cfg.get("cerebro_url") else ""), self.config_cerebro, menu=kn)
-        add("🧠  Configurar IA (Gemini / Claude)" + ("  ✓" if (self.cfg.get("ia_chave_gemini") or self.cfg.get("ia_chave_anthropic")) else ""), self.config_ai)
+        add("🧠  Configurar IA (Gemini / Groq / ChatGPT)" + ("  ✓" if any(self.cfg.get(x) for x in ("ia_chave_gemini", "ia_chave_groq", "ia_chave_openai", "ia_chave_anthropic")) else ""), self.config_ai)
         add(f"🔄  Procurar atualização (v{VERSAO})", self.manual_update)
         add("📋  Ver registro (para suporte)", lambda: subprocess.Popen(["notepad", LOG_PATH]) if sys.platform == "win32" else None)
         add("⚙️  Abrir configurações", lambda: os.startfile(CONFIG_PATH) if sys.platform == "win32" else None)
@@ -3433,34 +3494,44 @@ class RobotWindow(QWidget):
         add("❌  Sair", self.quit_app)
 
     def config_ai(self):
+        c = self.cfg
+        tem = [n for n, k in (("Gemini", "ia_chave_gemini"), ("Groq", "ia_chave_groq"),
+                              ("ChatGPT", "ia_chave_openai"), ("Claude", "ia_chave_anthropic")) if c.get(k)]
         txt, ok = pedir_texto(
             self, "Robô Bravus - Inteligência Artificial",
-            "Cole aqui a sua chave de IA:\n\n"
-            "• Gemini (grátis): crie em aistudio.google.com/apikey  (começa com AIza...)\n"
-            "• Claude (pago): crie em console.anthropic.com  (começa com sk-ant-...)\n"
-            "• ChatGPT (pago): crie em platform.openai.com/api-keys  (começa com sk-...)\n\n"
-            "Para remover a chave, deixe em branco e clique OK.")
+            "Cole aqui uma chave de IA. Pode colar várias, uma de cada vez: eu uso na ordem\n"
+            "Gemini → Groq → ChatGPT → Claude. Se uma bater o limite, a próxima responde na hora.\n\n"
+            "• Gemini (grátis): aistudio.google.com/apikey  (começa com AIza...)\n"
+            "• Groq (grátis): console.groq.com/keys  (começa com gsk_...)\n"
+            "• ChatGPT (pago): platform.openai.com/api-keys  (começa com sk-...)\n"
+            "• Claude (pago): console.anthropic.com  (começa com sk-ant-...)\n\n"
+            "Já configuradas: " + (", ".join(tem) if tem else "nenhuma") + "\n"
+            "Para remover TODAS as chaves, escreva APAGAR e clique OK.")
         if not ok:
             return
         k = txt.strip().strip("\"' ")
-        if "openai.com" in self.cfg.get("cerebro_url", ""):     # troca de IA: tira o ChatGPT antigo
-            self.cfg["cerebro_url"] = ""; self.cfg["cerebro_chave"] = ""; self.cfg["cerebro_modelo"] = ""
-        if k.startswith("sk-") and not k.startswith("sk-ant"):
-            self.cfg["cerebro_url"] = "https://api.openai.com/v1"; self.cfg["cerebro_chave"] = k
-            self.cfg["cerebro_modelo"] = "gpt-4o-mini"
-            self.cfg["ia_chave_gemini"] = ""; self.cfg["ia_chave_anthropic"] = ""
+        if not k:
+            return
+        if k.upper() == "APAGAR":
+            for x in ("ia_chave_gemini", "ia_chave_groq", "ia_chave_openai", "ia_chave_anthropic"):
+                c[x] = ""
+            save_config(c)
+            self.say(f"Chaves de IA removidas, {self.nome}. Continuo respondendo com meu conhecimento próprio.")
+            return
+        if k.startswith("gsk_"):
+            campo, nome_ia = "ia_chave_groq", "do Groq"
         elif k.startswith("sk-ant"):
-            self.cfg["ia_chave_anthropic"] = k; self.cfg["ia_chave_gemini"] = ""
-        elif k:
-            self.cfg["ia_chave_gemini"] = k; self.cfg["ia_chave_anthropic"] = ""
+            campo, nome_ia = "ia_chave_anthropic", "do Claude"
+        elif k.startswith("sk-"):
+            campo, nome_ia = "ia_chave_openai", "do ChatGPT"
         else:
-            self.cfg["ia_chave_gemini"] = ""; self.cfg["ia_chave_anthropic"] = ""
-        save_config(self.cfg)
-        if k:
-            self.say(f"Chave salva, {self.nome}! Agora pode me perguntar qualquer coisa. Vou testar...", "happy")
-            QTimer.singleShot(4500, self.ai_teste)
-        else:
-            self.say(f"Chave removida, {self.nome}.")
+            campo, nome_ia = "ia_chave_gemini", "do Gemini"
+        c[campo] = k
+        save_config(c)
+        self.ai.descanso = {}
+        self.ai.ultimo = None
+        self.say(f"Chave {nome_ia} salva, {self.nome}! Vou testar...", "happy")
+        QTimer.singleShot(4500, self.ai_teste)
 
     def aprender_pdfs(self):
         from PySide6.QtWidgets import QFileDialog
