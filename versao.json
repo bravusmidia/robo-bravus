@@ -1,6 +1,6 @@
 {
-  "versao": "2.2.1",
-  "notas": "IA em cadeia Gemini -> Groq -> ChatGPT, e aviso quando a chave colada vem cortada.",
+  "versao": "2.2.2",
+  "notas": "Groq escolhe sozinho um modelo disponivel quando o padrao sai do ar.",
   "arquivos": [
     "INICIAR.bat",
     "INSTALAR.bat",

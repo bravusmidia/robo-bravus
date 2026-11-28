@@ -12,7 +12,7 @@ import sys, os, re, json, math, time, random, threading, tempfile, datetime
 import logging, unicodedata, webbrowser, subprocess, glob, socket, collections
 from array import array
 
-VERSAO = "2.2.1"
+VERSAO = "2.2.2"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 LOG_PATH = os.path.join(APP_DIR, "robo_bravus.log")
@@ -962,12 +962,42 @@ class AIWorker(QObject):
         if prov == "gemini":
             return self._gemini(text, on_delta, contexto)
         if prov == "groq":
-            return self._cerebro(text, on_delta, contexto, "https://api.groq.com/openai/v1",
-                                 c["ia_chave_groq"], c.get("ia_modelo_groq") or "llama-3.3-70b-versatile")
+            url = "https://api.groq.com/openai/v1"
+            try:
+                return self._cerebro(text, on_delta, contexto, url, c["ia_chave_groq"],
+                                     c.get("ia_modelo_groq") or "llama-3.3-70b-versatile")
+            except RuntimeError as e:
+                if "model" not in str(e).lower() or not ("404" in str(e) or "decommission" in str(e).lower()):
+                    raise
+                novo = self._escolher_modelo(url, c["ia_chave_groq"], c.get("ia_modelo_groq"))
+                if not novo:
+                    raise
+                log.info("IA: Groq trocou de modelo -> %s", novo)
+                c["ia_modelo_groq"] = novo; save_config(c)
+                return self._cerebro(text, on_delta, contexto, url, c["ia_chave_groq"], novo)
         if prov == "openai":
             return self._cerebro(text, on_delta, contexto, "https://api.openai.com/v1",
                                  c["ia_chave_openai"], c.get("ia_modelo_openai") or "gpt-4o-mini")
         return self._anthropic(text, on_delta, contexto)
+
+    PREFERIDOS = ("llama-4-maverick", "llama-4-scout", "llama-3.3-70b", "qwen3", "qwen-3", "kimi-k2",
+                  "gpt-oss-120b", "llama", "gpt-oss-20b", "gemma", "mistral")
+
+    def _escolher_modelo(self, url, chave, atual=None):
+        """Pergunta ao servidor quais modelos existem e escolhe o melhor para conversar."""
+        try:
+            lst = http_json(url.rstrip("/") + "/models", None, {"Authorization": "Bearer " + chave}, timeout=15)
+        except Exception as e:
+            log.warning("IA: nao consegui listar os modelos: %s", e)
+            return None
+        ids = [m.get("id", "") for m in lst.get("data", []) if m.get("active", True)]
+        ruins = ("whisper", "tts", "guard", "playai", "orpheus", "compound", "embed", "vision", "safeguard", "prompt")
+        ids = [i for i in ids if i and i != atual and not any(r in i.lower() for r in ruins)]
+        for pref in self.PREFERIDOS:
+            for i in ids:
+                if pref in i.lower():
+                    return i
+        return ids[0] if ids else None
 
     def _pausa_apos_erro(self, msg):
         """Quanto tempo deixar essa IA de lado depois do erro (segundos)."""
