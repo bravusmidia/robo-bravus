@@ -1,6 +1,6 @@
 {
-  "versao": "2.0.1",
-  "notas": "Correcao: as janelas de digitar (memoria na nuvem, IA, escrever) agora abrem sempre na frente do robo, sem travar o clique.",
+  "versao": "2.1.0",
+  "notas": "ChatGPT no lugar do Gemini (cole a chave sk- em Configurar IA) e janelas de digitar sempre na frente do robo.",
   "arquivos": [
     "INICIAR.bat",
     "INSTALAR.bat",

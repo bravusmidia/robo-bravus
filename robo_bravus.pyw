@@ -12,7 +12,7 @@ import sys, os, re, json, math, time, random, threading, tempfile, datetime
 import logging, unicodedata, webbrowser, subprocess, glob, socket, collections
 from array import array
 
-VERSAO = "2.0.1"
+VERSAO = "2.1.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
 LOG_PATH = os.path.join(APP_DIR, "robo_bravus.log")
@@ -783,7 +783,8 @@ class AIWorker(QObject):
         hdr = {}
         if self.cfg.get("cerebro_chave", "").strip():
             hdr["Authorization"] = "Bearer " + self.cfg["cerebro_chave"].strip()
-        body = {"model": self.cfg.get("cerebro_modelo") or "bravus", "messages": msgs, "stream": True,
+        modelo = self.cfg.get("cerebro_modelo") or ("gpt-4o-mini" if "openai.com" in url else "bravus")
+        body = {"model": modelo, "messages": msgs, "stream": True,
                 "max_tokens": 220, "temperature": 0.7}
         out = []
         for ev in http_sse(url, body, hdr, timeout=90):
@@ -964,7 +965,18 @@ class AIWorker(QObject):
                 emit(re.sub(r"[*#_`]", "", "".join(parcial)).strip())
                 return
             msg = str(e)
-            if self.provider() == "cerebro":
+            if self.provider() == "cerebro" and "openai.com" in self.cfg.get("cerebro_url", ""):
+                low = msg.lower()
+                if "insufficient_quota" in low or "billing" in low:
+                    emit(f"{nome}, acabaram os créditos do ChatGPT. Coloca mais crédito em platform.openai.com que eu volto a conversar.")
+                elif "429" in msg:
+                    emit(f"{nome}, perguntei rápido demais pro ChatGPT. Me pergunta de novo em alguns segundos.")
+                elif "401" in msg or "invalid_api_key" in low:
+                    emit(f"{nome}, o ChatGPT recusou a chave. Confere no menu, em Configurar IA.")
+                else:
+                    motivo = "demorou demais" if "timed out" in low or "timeout" in low else "não respondeu"
+                    emit(f"{nome}, o ChatGPT {motivo}. Tenta de novo?")
+            elif self.provider() == "cerebro":
                 motivo = "demorou demais" if "timed out" in msg.lower() or "timeout" in msg.lower() else "está desligado ou sem internet"
                 emit(f"{nome}, meu cérebro na nuvem {motivo}. Se ele estava dormindo, me pergunta de novo em um minutinho.")
             elif any(x in msg.lower() for x in ("503", "unavailable", "high demand", "overloaded")):
@@ -3425,12 +3437,19 @@ class RobotWindow(QWidget):
             self, "Robô Bravus - Inteligência Artificial",
             "Cole aqui a sua chave de IA:\n\n"
             "• Gemini (grátis): crie em aistudio.google.com/apikey  (começa com AIza...)\n"
-            "• Claude (pago): crie em console.anthropic.com  (começa com sk-ant-...)\n\n"
+            "• Claude (pago): crie em console.anthropic.com  (começa com sk-ant-...)\n"
+            "• ChatGPT (pago): crie em platform.openai.com/api-keys  (começa com sk-...)\n\n"
             "Para remover a chave, deixe em branco e clique OK.")
         if not ok:
             return
         k = txt.strip().strip("\"' ")
-        if k.startswith("sk-ant"):
+        if "openai.com" in self.cfg.get("cerebro_url", ""):     # troca de IA: tira o ChatGPT antigo
+            self.cfg["cerebro_url"] = ""; self.cfg["cerebro_chave"] = ""; self.cfg["cerebro_modelo"] = ""
+        if k.startswith("sk-") and not k.startswith("sk-ant"):
+            self.cfg["cerebro_url"] = "https://api.openai.com/v1"; self.cfg["cerebro_chave"] = k
+            self.cfg["cerebro_modelo"] = "gpt-4o-mini"
+            self.cfg["ia_chave_gemini"] = ""; self.cfg["ia_chave_anthropic"] = ""
+        elif k.startswith("sk-ant"):
             self.cfg["ia_chave_anthropic"] = k; self.cfg["ia_chave_gemini"] = ""
         elif k:
             self.cfg["ia_chave_gemini"] = k; self.cfg["ia_chave_anthropic"] = ""
